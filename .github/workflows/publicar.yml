@@ -1,0 +1,32 @@
+name: Publicar web Mandaditos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Cada version llega como paquete (tools/web.part* + tools/web.sha256).
+      # Se verifica, se desempaqueta en docs/ (lo que publica GitHub Pages) y se guarda legible.
+      - name: Desempaquetar version web
+        if: hashFiles('tools/web.part00') != ''
+        run: |
+          cat tools/web.part* > /tmp/web.tar.xz
+          echo "$(cat tools/web.sha256)  /tmp/web.tar.xz" | sha256sum -c -
+          rm -rf docs && mkdir -p docs
+          tar -xJf /tmp/web.tar.xz -C docs
+          git rm -q tools/web.part* tools/web.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Mandaditos web: version publicada"
+          git push
+          ls -la docs
