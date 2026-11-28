@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="es-CL" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f6f0">
+<meta name="description" content="Mandaditos: listas, salidas por tienda, gastos y presupuesto.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mandaditos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Mandaditos</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f8f6f0;--surface:#fffefa;--ink:#233e34;--muted:#69746b;--accent:#285441;--accentInk:#fff;--soft:#e8eddf;--line:#e6e7dc;--hero:#294f3e;--heroInk:#fff9e9;--heroMuted:#d5e0cb;--lime:#e2edca;--limeInk:#264530;--warn:#b5542e;--warnSoft:#f7e3d8;--radius:18px;--shadow:0 10px 30px #233e3412;color-scheme:light}
+[data-theme=dark]{--bg:#121713;--surface:#1a211c;--ink:#ecebe1;--muted:#9aa69c;--accent:#a9cf9a;--accentInk:#14251b;--soft:#243026;--line:#2c372f;--hero:#22392d;--heroInk:#f3efdf;--heroMuted:#b7c6ad;--lime:#e2edca;--limeInk:#264530;--warn:#f0a07a;--warnSoft:#3a2a22;--shadow:0 10px 30px #0006;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.app{display:flex;min-height:100vh}
+.main{flex:1;min-width:0;max-width:1100px;margin:0 auto;padding-bottom:110px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 6px;position:sticky;top:0;background:var(--bg);z-index:3}
+.wordmark{display:flex;align-items:center;gap:8px;font-weight:750;font-size:18px;letter-spacing:-.6px}
+.wordmark .logo{width:30px;height:30px;border-radius:10px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center}
+.wordmark .logo svg{width:18px;height:18px}
+.iconbtn{border:0;background:var(--soft);color:var(--ink);width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.screen{padding:8px 20px 20px;animation:enter .24s ease-out}
+.eyebrow{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:31px;letter-spacing:-1px;line-height:1.08;margin:8px 0 6px}
+h2{font-size:14px;font-weight:700;margin:0}
+.sub{color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}
+.mini{font-size:11.5px;line-height:1.5}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.section{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}
+.section span{font-size:11.5px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:650;font-size:12.5px;padding:8px 4px;min-height:40px}
+.hero{background:var(--hero);color:var(--heroInk);border-radius:var(--radius);padding:18px;margin-top:18px;position:relative;overflow:hidden}
+.hero .muted,.hero .eyebrow{color:var(--heroMuted)}
+.hero h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:6px 0 4px;letter-spacing:-.5px}
+.hero .primary{background:var(--lime);color:var(--limeInk);width:100%;margin-top:14px}
+.hero .stats{display:flex;gap:18px;margin-top:10px}
+.hero .stats b{display:block;font-size:17px}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 16px;min-height:46px;background:var(--accent);color:var(--accentInk);font-weight:700;font-size:13px}
+.secondary{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:13px;padding:11px 14px;min-height:44px;background:var(--surface);color:var(--ink);font-weight:650;font-size:12.5px}
+.danger{color:var(--warn)}
+.wide{width:100%}
+.btnrow{display:flex;gap:8px;margin-top:12px}
+.btnrow>*{flex:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+.task{display:flex;align-items:center;gap:6px;min-height:62px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.check{padding:0;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;background:none;color:var(--accentInk);border:0}
+.check span{border:1.6px solid var(--muted);width:22px;height:22px;border-radius:8px;display:grid;place-items:center;transition:background .18s}
+.check span svg{width:15px;height:15px;stroke-width:2.4}
+.check[aria-pressed=true] span{background:var(--accent);border-color:var(--accent);animation:pop .18s}
+.task .body{flex:1;min-width:0;border:0;background:none;text-align:left;padding:10px 0;color:inherit}
+.task .name{font-weight:600;overflow-wrap:anywhere}
+.task.done .name{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:15px;background:var(--soft);font-size:10.5px;padding:4px 9px;color:var(--ink);white-space:nowrap}
+.tag.accent{background:var(--lime);color:var(--limeInk)}
+.tag.warn{background:var(--warnSoft);color:var(--warn)}
+.pricechip{border:1px dashed var(--line);background:none;border-radius:15px;font-size:11px;padding:6px 9px;color:var(--muted);white-space:nowrap;min-height:32px}
+.pricechip.set{border-style:solid;color:var(--ink);background:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:left;color:var(--ink);min-height:100px;display:flex;flex-direction:column;gap:3px}
+.tile svg{color:var(--accent);margin-bottom:8px}
+.tile b{font-size:13.5px}
+.tile.add{border-style:dashed;align-items:center;justify-content:center;color:var(--muted)}
+.pills{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.pill{border-radius:20px;border:1px solid var(--line);padding:8px 13px;background:var(--surface);color:var(--muted);font-size:12px;min-height:38px}
+.pill[aria-pressed=true]{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.group{margin-top:16px}
+.group-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.group-h svg{width:16px;height:16px}
+.empty{padding:26px 10px;color:var(--muted);line-height:1.8;text-align:center}
+.empty svg{width:36px;height:36px;opacity:.5;display:block;margin:0 auto 8px}
+.quick{display:flex;gap:8px;margin-top:14px}
+.quick input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--surface);min-height:46px}
+.quick button{width:46px;height:46px;border-radius:13px;border:0;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.quick button.go{background:var(--accent);color:var(--accentInk)}
+.budget .amount{font-size:27px;font-weight:650;letter-spacing:-1px;margin:6px 0 2px}
+.bar{height:7px;background:var(--soft);border-radius:8px;margin:12px 0 8px;overflow:hidden;position:relative}
+.bar i{display:block;background:var(--accent);height:100%;border-radius:8px;transition:width .3s}
+.bar i.over{background:var(--warn)}
+.bar em{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.35}
+.stop{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 10px;margin:12px 0}
+.stopnum{display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--limeInk);height:32px;width:32px;font-weight:750;flex-shrink:0}
+.stop.closed{opacity:.75}
+.mv{border:0;background:var(--soft);color:var(--ink);width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.mv:disabled{opacity:.3}
+.mv svg{width:16px;height:16px}
+.exp{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:12.5px}
+.exp button{border:0;background:none;color:var(--accent);padding:6px;min-height:36px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:19px;letter-spacing:-.5px;margin-top:2px}
+.hbar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}
+.hbar .t{width:96px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .b{flex:1;height:8px;border-radius:6px;background:var(--soft);overflow:hidden}
+.hbar .b i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.hbar .v{width:78px;text-align:right;font-variant-numeric:tabular-nums}
+.monthnav{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:14px}
+.monthnav b{text-transform:capitalize}
+.monthnav button{border:0;background:none;width:44px;height:40px;border-radius:10px;color:var(--ink);display:grid;place-items:center}
+.histitem{display:flex;gap:12px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left;color:inherit}
+.setrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-height:56px}
+.setrow:last-child{border-bottom:0}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 11px;border-radius:9px;color:var(--muted);font-size:12px;font-weight:650;min-height:38px;flex:1}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 2px 6px #0000000f}
+.copy{text-align:center;font-size:11px;color:var(--muted);margin:26px 0 8px;line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--surface);padding:8px 4px calc(10px + env(safe-area-inset-bottom));z-index:4}
+.nav button{display:flex;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);min-height:50px;min-width:64px;font-size:10.5px;padding:5px 10px;flex-direction:column;border-radius:14px}
+.nav button[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:750}
+.side{display:none}
+.fab{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:19px;border:0;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;box-shadow:var(--shadow);z-index:4}
+.fab svg{width:26px;height:26px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px 20px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0003;animation:slide .26s ease-out}
+.sheet h3{font-family:Georgia,serif;font-weight:400;font-size:23px;margin:4px 0 2px;letter-spacing:-.5px}
+.handle{width:36px;height:4px;margin:0 auto 10px;border-radius:5px;background:var(--muted);opacity:.3}
+.close{background:var(--soft);color:var(--ink);width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+label.f{font-size:12px;display:block;margin:14px 0 6px;color:var(--muted);font-weight:600}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--bg);color:var(--ink);min-width:0;min-height:46px}
+textarea.in{min-height:140px;resize:vertical;font-size:13px}
+.inrow{display:flex;gap:8px}
+.inrow>*{flex:1;min-width:0}
+.chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0}
+.photo{max-width:100%;border-radius:14px;display:block;margin:10px auto}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--ink);margin-top:12px;line-height:1.6}
+.note.warn{background:var(--warnSoft);color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--hero);color:var(--heroInk);box-shadow:var(--shadow);border-radius:14px;padding:13px 18px;font-size:13px;max-width:90vw;z-index:20;display:none}
+.toast.show{display:block;animation:enter .2s}
+.listening{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0}
+.listening .dot{width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;animation:pulse 1.2s infinite}
+.preview{font-size:12px;color:var(--muted);margin-top:6px;min-height:18px}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{50%{transform:scale(1.14)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 22px transparent}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:900px){
+ .nav{display:none}
+ .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;width:220px;flex-shrink:0;padding:22px 14px;border-right:1px solid var(--line);background:var(--surface)}
+ .side .wordmark{padding:4px 10px 18px}
+ .side button.navb{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--muted);min-height:46px;padding:8px 14px;border-radius:12px;font-size:13.5px;text-align:left}
+ .side button.navb[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:750}
+ .top .wordmark{visibility:hidden}
+ .main{padding-bottom:40px}
+ .screen{padding:8px 34px 30px}
+ .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+ .fab{bottom:28px;right:28px}
+ .overlay{align-items:center}
+ .sheet{border-radius:24px}
+ .toast{bottom:30px}
+ .grid2{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Navegación"></aside>
+  <div class="main">
+    <header class="top"><span class="wordmark"><span class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></span>mandaditos</span>
+      <button class="iconbtn" data-act="settings" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></header>
+    <main id="screen"></main>
+  </div>
+  <nav class="nav" id="nav" aria-label="Secciones"></nav>
+  <button class="fab" id="fab" aria-label="Agregar mandado"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<div id="layer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>'use strict';
+/* ============================================================
+   Mandaditos v0.1 — núcleo (datos, parser, precios, Excel)
+   ============================================================ */
+const VERSION = '0.1';
+const NATIVE = (typeof window !== 'undefined' && window.MandaditosAndroid) || null;
+const KEY = 'mandaditos.state';
+
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clp = n => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const digits = s => { const d = String(s ?? '').replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : 0; };
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const keyOf = name => norm(name).split(' ').map(w => (w.length > 3 && w.endsWith('s')) ? w.slice(0, -1) : w).join(' ');
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const fmtQty = q => q == null ? '' : (Math.round(q * 100) / 100).toString().replace('.', ',');
+
+const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const pad = n => String(n).padStart(2, '0');
+const fmtDate = t => { const d = new Date(t); return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`; };
+const fmtDay = t => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}`; };
+const monthKey = t => { const d = new Date(t); return d.getFullYear() * 100 + d.getMonth(); };
+const monthLabel = k => `${MONTHS[k % 100]} ${Math.floor(k / 100)}`;
+
+/* ---------------------------------------------------------------- estado */
+const STORE_ICONS = { sup: 'cart', feria: 'leaf', farm: 'pill', pan: 'bread', ferr: 'tool', otro: 'dots' };
+function defaults() {
+  return {
+    v: 1,
+    settings: { theme: 'auto', budget: 40000, name: 'John', travel: 'driving', installHint: true },
+    stores: [
+      { id: 'sup', name: 'Supermercado', icon: 'cart', addr: '' },
+      { id: 'feria', name: 'Feria', icon: 'leaf', addr: '' },
+      { id: 'farm', name: 'Farmacia', icon: 'pill', addr: '' },
+      { id: 'pan', name: 'Panadería', icon: 'bread', addr: '' },
+      { id: 'ferr', name: 'Ferretería', icon: 'tool', addr: '' },
+      { id: 'otro', name: 'Otro', icon: 'dots', addr: '' }
+    ],
+    lists: [
+      { id: 'hogar', name: 'Hogar', icon: 'home' },
+      { id: 'compras', name: 'Compras', icon: 'bag' }
+    ],
+    items: [],    // {id,listId,name,qty,unit,note,storeId,done,doneAt,price,salidaId,created}
+    prices: {},   // keyOf(nombre) -> {p, d, st}
+    learn: {},    // keyOf(nombre) -> storeId
+    salidas: []   // {id,name,created,status:'activa'|'hecha'|'cancelada',budget,stops:[{storeId,exp:[{id,amt,note,photo,at}]}],finishedAt,count}
+  };
+}
+function migrate(s) {
+  const d = defaults();
+  if (!s || typeof s !== 'object') return d;
+  s.settings = Object.assign({}, d.settings, s.settings || {});
+  for (const k of ['stores', 'lists', 'items', 'salidas']) if (!Array.isArray(s[k])) s[k] = d[k];
+  for (const k of ['prices', 'learn']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
+  if (!s.stores.length) s.stores = d.stores;
+  if (!s.lists.length) s.lists = d.lists;
+  s.v = 1;
+  return s;
+}
+function loadState(storage) {
+  try { const raw = storage.getItem(KEY); return migrate(raw ? JSON.parse(raw) : null); } catch (e) { return defaults(); }
+}
+
+let S = null;
+const store = id => S.stores.find(s => s.id === id) || S.stores.find(s => s.id === 'otro') || S.stores[0];
+const list = id => S.lists.find(l => l.id === id);
+const salida = id => S.salidas.find(s => s.id === id);
+const activeSalida = () => S.salidas.find(s => s.status === 'activa');
+const lastPrice = item => item.price != null ? item.price : (S.prices[keyOf(item.name)] || {}).p;
+
+/* ------------------------------------------------- adivinar tienda */
+const GUESS = {
+  farm: 'remedio remedios paracetamol ibuprofeno pastilla pastillas jarabe receta vitamina vitaminas alcohol gasa curita curitas aspirina loratadina omeprazol termometro mascarilla mascarillas bloqueador panal panales toallita toallitas',
+  feria: 'tomate palta lechuga cebolla papa zanahoria fruta frutas verdura verduras manzana platano naranja limon cilantro perejil ajo zapallo choclo pepino frutilla uva durazno pera kiwi apio betarraga poroto porotos espinaca acelga pimenton mandarina sandia melon huevo huevos',
+  pan: 'pan hallulla hallullas marraqueta marraquetas dobladita dobladitas pastel pasteles torta kuchen empanada empanadas queque',
+  ferr: 'tornillo tornillos clavo clavos ampolleta ampolletas pintura cinta silicona enchufe alargador taladro brocha lija pegamento manguera candado pila pilas'
+};
+const STORE_ALIASES = { super: 'sup', supermercado: 'sup', jumbo: 'sup', lider: 'sup', unimarc: 'sup', tottus: 'sup', 'santa isabel': 'sup', feria: 'feria', verduleria: 'feria', farmacia: 'farm', cruz: 'farm', ahumada: 'farm', salcobrand: 'farm', panaderia: 'pan', amasanderia: 'pan', ferreteria: 'ferr', sodimac: 'ferr', easy: 'ferr' };
+function storeByName(txt) {
+  const n = norm(txt).replace(/^(la|el|los|las) /, '');
+  if (!n) return null;
+  const exact = S.stores.find(s => norm(s.name) === n);
+  if (exact) return exact.id;
+  const pre = S.stores.find(s => norm(s.name).startsWith(n) || n.startsWith(norm(s.name)));
+  if (pre) return pre.id;
+  for (const a in STORE_ALIASES) if (n === a || n.startsWith(a + ' ')) return S.stores.some(s => s.id === STORE_ALIASES[a]) ? STORE_ALIASES[a] : null;
+  return null;
+}
+function guessStore(name) {
+  const k = keyOf(name);
+  if (S.learn[k] && S.stores.some(s => s.id === S.learn[k])) return S.learn[k];
+  const words = norm(name).split(' ');
+  for (const sid in GUESS) {
+    const set = GUESS[sid].split(' ');
+    if (words.some(w => set.includes(w) || (w.length > 3 && (set.includes(w.replace(/s$/, '')) || set.includes(w.replace(/es$/, ''))))) && S.stores.some(s => s.id === sid)) return sid;
+  }
+  return S.stores.some(s => s.id === 'sup') ? 'sup' : S.stores[0].id;
+}
+
+/* ------------------------------------------------- parser de texto/voz
+   "2 kilos de tomates en la feria" -> {qty:2, unit:'kg', name:'Tomates', storeId:'feria'}
+   "leche sin lactosa, pan y 1 docena de huevos" -> 3 ítems                         */
+const NUMW = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20, medio: 0.5, media: 0.5 };
+const UNITS = [[/^(kilos?|kg|kgs|kilogramos?)$/, 'kg'], [/^(gramos?|grs?|g)$/, 'g'], [/^(litros?|lts?|l)$/, 'L'], [/^(paquetes?|paq)$/, 'paq'], [/^(cajas?)$/, 'caja'], [/^(bolsas?)$/, 'bolsa'], [/^(docenas?)$/, 'doc'], [/^(unidades?|uds?)$/, 'un'], [/^(botellas?)$/, 'bot'], [/^(latas?)$/, 'lata'], [/^(tarros?)$/, 'tarro'], [/^(mallas?)$/, 'malla'], [/^(sobres?)$/, 'sobre'], [/^(rollos?)$/, 'rollo'], [/^(packs?)$/, 'pack']];
+const UNIT_LIST = ['', 'un', 'kg', 'g', 'L', 'paq', 'caja', 'bolsa', 'doc', 'bot', 'lata', 'tarro', 'malla', 'sobre', 'rollo', 'pack'];
+const unitOf = w => { const x = norm(w); for (const [re, u] of UNITS) if (re.test(x)) return u; return null; };
+function parseOne(raw) {
+  let t = String(raw || '').replace(/[.¡!¿?]+$/g, '').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  let storeId = null;
+  const m = t.match(/\s+en\s+(?:la\s+|el\s+)?([^\s].*)$/i);
+  if (m) { const sid = storeByName(m[1]); if (sid) { storeId = sid; t = t.slice(0, m.index).trim(); } }
+  let words = t.split(' ');
+  let qty = null, unit = '';
+  const w0 = words[0].toLowerCase().replace(',', '.');
+  const glued = w0.match(/^(\d+(?:\.\d+)?)(kg|g|gr|l|lt|lts|un)$/);
+  if (/^\d+(\.\d+)?$/.test(w0) && words.length > 1) { qty = parseFloat(w0); words.shift(); }
+  else if (glued && words.length > 1) { qty = parseFloat(glued[1]); unit = unitOf(glued[2]) || ''; words.shift(); }
+  else if (NUMW[w0] != null && words.length > 1) { qty = NUMW[w0]; words.shift(); }
+  if (qty != null && !unit && words.length > 1) { const u = unitOf(words[0]); if (u) { unit = u; words.shift(); } }
+  if (words.length > 1 && /^(de|del)$/i.test(words[0])) words.shift();
+  let name = words.join(' '), note = '';
+  const p = name.match(/\(([^)]*)\)\s*$/);
+  if (p) { note = p[1].trim(); name = name.slice(0, p.index).trim(); }
+  const n = name.match(/\s(sin|con|marca|para|ojal[aá]|tipo|que sea|que sean)\s/i);
+  if (n) { note = (name.slice(n.index + 1).trim() + (note ? ' · ' + note : '')); name = name.slice(0, n.index).trim(); }
+  name = cap(name);
+  if (!name) return null;
+  if (qty === 1 && !unit) qty = null;
+  return { name, qty, unit, note, storeId };
+}
+function parseMany(text) {
+  return String(text || '').split(/\s*(?:(?<!\d),|,(?!\d)|;|\n|\s+y\s+)\s*/i).map(parseOne).filter(Boolean);
+}
+const itemLabel = it => {
+  const q = it.qty != null ? fmtQty(it.qty) + (it.unit ? ' ' + it.unit : '') + ' ' : (it.unit ? '1 ' + it.unit + ' ' : '');
+  return q + it.name;
+};
+
+/* ------------------------------------------------- operaciones */
+function addItem(p, listId) {
+  const it = {
+    id: uid(), listId: listId || (S.lists[0] && S.lists[0].id), name: p.name, qty: p.qty ?? null, unit: p.unit || '', note: p.note || '',
+    storeId: p.storeId || guessStore(p.name), done: false, doneAt: null, price: null, salidaId: null, created: Date.now()
+  };
+  if (p.storeId) S.learn[keyOf(p.name)] = p.storeId;
+  const act = activeSalida();
+  if (p.toSalida && act) { it.salidaId = act.id; ensureStop(act, it.storeId); }
+  S.items.push(it);
+  return it;
+}
+function setPrice(it, price) {
+  it.price = price > 0 ? price : null;
+  if (price > 0) S.prices[keyOf(it.name)] = { p: price, d: Date.now(), st: it.storeId };
+}
+const itemTotal = it => { const p = lastPrice(it); if (p == null) return null; return p * (it.qty != null && it.unit !== 'g' ? it.qty : 1); };
+function estimate(items) {
+  let sum = 0, known = 0;
+  for (const it of items) { const t = itemTotal(it); if (t != null) { sum += t; known++; } }
+  return { sum, known, total: items.length };
+}
+function ensureStop(s, storeId) { if (!s.stops.some(x => x.storeId === storeId)) s.stops.push({ storeId, exp: [] }); }
+function salidaItems(s) { return S.items.filter(i => i.salidaId === s.id); }
+function stopItems(s, storeId) { return S.items.filter(i => i.salidaId === s.id && i.storeId === storeId); }
+const spentOf = s => s.stops.reduce((a, st) => a + st.exp.reduce((b, e) => b + (e.amt || 0), 0), 0);
+function createSalida(itemIds, name, budget) {
+  const s = { id: uid(), name: name || 'Salida del ' + fmtDay(Date.now()).toLowerCase(), created: Date.now(), status: 'activa', budget: budget || 0, stops: [], finishedAt: null, count: 0 };
+  const items = S.items.filter(i => itemIds.includes(i.id));
+  const order = [];
+  for (const it of items) { it.salidaId = s.id; if (!order.includes(it.storeId)) order.push(it.storeId); }
+  // orden sugerido: tiendas con más mandados primero, "Otro" al final
+  order.sort((a, b) => (a === 'otro') - (b === 'otro') || items.filter(i => i.storeId === b).length - items.filter(i => i.storeId === a).length);
+  s.stops = order.map(storeId => ({ storeId, exp: [] }));
+  S.salidas.push(s);
+  return s;
+}
+function finishSalida(s) {
+  const its = salidaItems(s);
+  let count = 0;
+  for (const it of its) {
+    if (it.done) { count++; if (it.price) S.prices[keyOf(it.name)] = { p: it.price, d: Date.now(), st: it.storeId }; }
+    else it.salidaId = null; // vuelve a pendientes
+  }
+  s.status = 'hecha'; s.finishedAt = Date.now(); s.count = count;
+  s.stops = s.stops.filter(st => st.exp.length || its.some(i => i.done && i.storeId === st.storeId));
+}
+function cancelSalida(s) {
+  for (const it of salidaItems(s)) if (!it.done) it.salidaId = null;
+  if (spentOf(s) > 0 || salidaItems(s).some(i => i.done)) { finishSalida(s); return 'hecha'; }
+  S.salidas = S.salidas.filter(x => x !== s);
+  return 'borrada';
+}
+function mapsUrl(s, travel) {
+  const pend = s.stops.filter(st => stopItems(s, st.storeId).some(i => !i.done));
+  const stops = (pend.length ? pend : s.stops).map(st => { const so = store(st.storeId); return (so.addr || so.name).trim(); });
+  if (!stops.length) return null;
+  const dest = stops[stops.length - 1];
+  let u = 'https://www.google.com/maps/dir/?api=1&travelmode=' + (travel || 'driving') + '&destination=' + encodeURIComponent(dest);
+  const way = stops.slice(0, -1).slice(0, 9);
+  if (way.length) u += '&waypoints=' + way.map(encodeURIComponent).join('%7C');
+  return u;
+}
+
+/* ------------------------------------------------- compartir / importar */
+function shareText(l) {
+  const its = S.items.filter(i => i.listId === l.id && !i.done);
+  const lines = [`🛒 *${l.name}* — Mandaditos`];
+  for (const it of its) lines.push(`• ${itemLabel(it)}${it.note ? ' (' + it.note + ')' : ''} [${store(it.storeId).name}]`);
+  lines.push('', '_Enviado desde Mandaditos_');
+  return lines.join('\n');
+}
+function parseShared(text) {
+  const out = { name: '', items: [] };
+  const lines = String(text || '').split(/\r?\n/);
+  for (let raw of lines) {
+    const l = raw.trim();
+    if (!l) continue;
+    const h = l.match(/^(?:🛒\s*)?\*([^*]+)\*/);
+    if (h && !out.name && !out.items.length) { out.name = h[1].trim(); continue; }
+    if (/:$/.test(l) || /^_.*_$/.test(l) || /mandaditos/i.test(l) && !/^[•\-*☐▢✔✅\d]/.test(l)) continue;
+    let x = l.replace(/^(?:[•\-*·☐▢□✔✅]|\d+[.)])\s*/, '');
+    let storeId = null;
+    const st = x.match(/\s*\[([^\]]+)\]\s*$/);
+    if (st) { storeId = storeByName(st[1]) || ensureStoreByName(st[1]); x = x.slice(0, st.index); }
+    const p = parseOne(x);
+    if (p) { if (storeId) p.storeId = storeId; out.items.push(p); }
+  }
+  return out;
+}
+function ensureStoreByName(name) {
+  const n = cap(String(name || '').trim());
+  if (!n) return null;
+  const ex = storeByName(n);
+  if (ex) return ex;
+  const s = { id: uid(), name: n, icon: 'store', addr: '' };
+  S.stores.splice(S.stores.length - 1, 0, s);
+  return s.id;
+}
+
+/* ------------------------------------------------- resumen mensual */
+function monthSummary(mk) {
+  const sal = S.salidas.filter(s => s.status === 'hecha' && monthKey(s.finishedAt) === mk);
+  const spent = sal.reduce((a, s) => a + spentOf(s), 0);
+  const budget = sal.reduce((a, s) => a + (s.budget || 0), 0);
+  const byStore = {};
+  for (const s of sal) for (const st of s.stops) for (const e of st.exp) byStore[st.storeId] = (byStore[st.storeId] || 0) + e.amt;
+  const done = S.items.filter(i => i.done && i.doneAt && monthKey(i.doneAt) === mk);
+  return { sal, spent, budget, byStore, done, avg: sal.length ? spent / sal.length : 0 };
+}
+
+/* ------------------------------------------------- Excel (xlsx sin librerías) */
+const XL = (() => {
+  const enc = new TextEncoder();
+  const T = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(files) {
+    const parts = [], cd = []; let off = 0;
+    for (const f of files) {
+      const nm = enc.encode(f.name), d = typeof f.data === 'string' ? enc.encode(f.data) : f.data, c = crc(d);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true);
+      h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), nm, d);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+      ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, c, true);
+      ch.setUint32(20, d.length, true); ch.setUint32(24, d.length, true); ch.setUint16(28, nm.length, true);
+      ch.setUint32(38, 0, true); ch.setUint32(42, off, true);
+      cd.push(new Uint8Array(ch.buffer), nm);
+      off += 30 + nm.length + d.length;
+    }
+    const cdSize = cd.reduce((a, b) => a + b.length, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+    e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+    const all = [...parts, ...cd, new Uint8Array(e.buffer)];
+    const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0));
+    let p = 0; for (const a of all) { out.set(a, p); p += a.length; }
+    return out;
+  }
+  const x = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const col = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const serial = t => { const d = new Date(t); return (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 86400000; };
+  const STY = { s: 0, n: 0, clp: 1, date: 2 };
+  function sheetXml(sh, tableRid) {
+    const cols = sh.cols;
+    const rows = sh.rows.length ? sh.rows : [cols.map(() => '')];
+    let xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+    xml += '<sheetViews><sheetView workbookViewId="0"' + (sh.first ? ' tabSelected="1"' : '') + '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+    xml += '<cols>' + cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c.w || 14}" customWidth="1"/>`).join('') + '</cols><sheetData>';
+    xml += '<row r="1">' + cols.map((c, i) => `<c r="${col(i)}1" t="inlineStr"><is><t>${x(c.h)}</t></is></c>`).join('') + '</row>';
+    rows.forEach((r, ri) => {
+      const rn = ri + 2;
+      xml += `<row r="${rn}">` + cols.map((c, i) => {
+        const v = r[i], ref = col(i) + rn;
+        if (v === '' || v == null) return `<c r="${ref}"/>`;
+        if (c.t === 'date') return `<c r="${ref}" s="2"><v>${serial(v)}</v></c>`;
+        if (c.t === 'clp' || c.t === 'n') return `<c r="${ref}"${c.t === 'clp' ? ' s="1"' : ''}><v>${Number(v)}</v></c>`;
+        return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+      }).join('') + '</row>';
+    });
+    xml += '</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>';
+    xml += `<tableParts count="1"><tablePart r:id="${tableRid}"/></tableParts></worksheet>`;
+    return { xml, rowsCount: rows.length };
+  }
+  function build(sheets) {
+    const files = [];
+    const ct = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'];
+    let wbSheets = '', wbRels = '';
+    sheets.forEach((sh, i) => {
+      const n = i + 1;
+      sh.first = i === 0;
+      const { xml, rowsCount } = sheetXml(sh, 'rId1');
+      files.push({ name: `xl/worksheets/sheet${n}.xml`, data: xml });
+      files.push({ name: `xl/worksheets/_rels/sheet${n}.xml.rels`, data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/table" Target="../tables/table${n}.xml"/></Relationships>` });
+      const ref = `A1:${col(sh.cols.length - 1)}${rowsCount + 1}`;
+      files.push({ name: `xl/tables/table${n}.xml`, data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="${n}" name="${sh.table}" displayName="${sh.table}" ref="${ref}" totalsRowShown="0"><autoFilter ref="${ref}"/><tableColumns count="${sh.cols.length}">` + sh.cols.map((c, j) => `<tableColumn id="${j + 1}" name="${x(c.h)}"/>`).join('') + `</tableColumns><tableStyleInfo name="TableStyleMedium7" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>` });
+      ct.push(`<Override PartName="/xl/worksheets/sheet${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/tables/table${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/>`);
+      wbSheets += `<sheet name="${x(sh.name)}" sheetId="${n}" r:id="rId${n}"/>`;
+      wbRels += `<Relationship Id="rId${n}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${n}.xml"/>`;
+    });
+    const ns = sheets.length;
+    wbRels += `<Relationship Id="rId${ns + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+    ct.push('</Types>');
+    files.unshift(
+      { name: '[Content_Types].xml', data: ct.join('') },
+      { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${wbSheets}</sheets></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${wbRels}</Relationships>` },
+      { name: 'xl/styles.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0"/><numFmt numFmtId="165" formatCode="dd-mm-yyyy"/></numFmts><fonts count="1"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' }
+    );
+    return zip(files);
+  }
+  return { build, zip, crc };
+})();
+
+/* Construye el libro de gastos. mk = mes (aaaamm-1) o null = todo */
+function buildWorkbook(mk) {
+  const inM = t => mk == null || (t && monthKey(t) === mk);
+  const sal = S.salidas.filter(s => s.status === 'hecha' && inM(s.finishedAt)).sort((a, b) => a.finishedAt - b.finishedAt);
+  const months = {};
+  for (const s of S.salidas.filter(s => s.status === 'hecha' && inM(s.finishedAt))) {
+    const k = monthKey(s.finishedAt);
+    const m = months[k] || (months[k] = { n: 0, spent: 0, budget: 0, items: 0 });
+    m.n++; m.spent += spentOf(s); m.budget += s.budget || 0;
+  }
+  for (const it of S.items.filter(i => i.done && inM(i.doneAt))) {
+    const k = monthKey(it.doneAt);
+    (months[k] || (months[k] = { n: 0, spent: 0, budget: 0, items: 0 })).items++;
+  }
+  const resumen = Object.keys(months).map(Number).sort().map(k => {
+    const m = months[k];
+    return [cap(monthLabel(k)), m.n, m.items, m.budget, m.spent, m.budget - m.spent, m.n ? Math.round(m.spent / m.n) : 0];
+  });
+  const gastos = [];
+  for (const s of sal) for (const st of s.stops) for (const e of st.exp) gastos.push([e.at, s.name, store(st.storeId).name, e.amt, e.note || '', e.photo ? 'Sí' : 'No']);
+  const mand = S.items.filter(i => i.done && inM(i.doneAt)).sort((a, b) => a.doneAt - b.doneAt).map(it => {
+    const p = it.price; const tot = p != null ? itemTotal(it) : '';
+    return [it.doneAt, it.name, it.qty ?? '', it.unit || '', it.note || '', (list(it.listId) || {}).name || '', store(it.storeId).name, (salida(it.salidaId) || {}).name || '', p ?? '', tot];
+  });
+  const precios = Object.entries(S.prices).sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => {
+    const it = S.items.slice().reverse().find(i => keyOf(i.name) === k);
+    return [it ? it.name : cap(k), v.p, v.d, store(v.st).name];
+  });
+  return XL.build([
+    { name: 'Resumen', table: 'tResumen', cols: [{ h: 'Mes', w: 18 }, { h: 'Salidas', t: 'n', w: 10 }, { h: 'Mandados', t: 'n', w: 11 }, { h: 'Presupuesto', t: 'clp', w: 14 }, { h: 'Gastado', t: 'clp', w: 14 }, { h: 'Diferencia', t: 'clp', w: 14 }, { h: 'Promedio por salida', t: 'clp', w: 19 }], rows: resumen },
+    { name: 'Salidas', table: 'tSalidas', cols: [{ h: 'Fecha', t: 'date', w: 12 }, { h: 'Salida', w: 32 }, { h: 'Paradas', t: 'n', w: 10 }, { h: 'Mandados', t: 'n', w: 11 }, { h: 'Presupuesto', t: 'clp', w: 14 }, { h: 'Gastado', t: 'clp', w: 14 }, { h: 'Diferencia', t: 'clp', w: 14 }], rows: sal.map(s => [s.finishedAt, s.name, s.stops.length, s.count || 0, s.budget || 0, spentOf(s), (s.budget || 0) - spentOf(s)]) },
+    { name: 'Gastos', table: 'tGastos', cols: [{ h: 'Fecha', t: 'date', w: 12 }, { h: 'Salida', w: 30 }, { h: 'Tienda', w: 18 }, { h: 'Monto', t: 'clp', w: 13 }, { h: 'Nota', w: 28 }, { h: 'Boleta', w: 9 }], rows: gastos },
+    { name: 'Mandados', table: 'tMandados', cols: [{ h: 'Fecha', t: 'date', w: 12 }, { h: 'Mandado', w: 26 }, { h: 'Cantidad', t: 'n', w: 10 }, { h: 'Unidad', w: 9 }, { h: 'Nota', w: 22 }, { h: 'Lista', w: 14 }, { h: 'Tienda', w: 16 }, { h: 'Salida', w: 28 }, { h: 'Precio unitario', t: 'clp', w: 15 }, { h: 'Total', t: 'clp', w: 13 }], rows: mand },
+    { name: 'Precios', table: 'tPrecios', cols: [{ h: 'Producto', w: 26 }, { h: 'Último precio', t: 'clp', w: 14 }, { h: 'Fecha', t: 'date', w: 12 }, { h: 'Tienda', w: 18 }], rows: precios }
+  ]);
+}
+function toB64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+
+if (typeof module !== 'undefined') module.exports = { setState: s => { S = s; }, getState: () => S, defaults, migrate, parseOne, parseMany, keyOf, addItem, setPrice, estimate, createSalida, finishSalida, cancelSalida, mapsUrl, shareText, parseShared, monthSummary, buildWorkbook, spentOf, clp, itemLabel, stopItems, salidaItems, guessStore, monthKey };
+
+/* ============================================================
+   Mandaditos v0.1 — interfaz
+   ============================================================ */
+const ICONS = {
+  bag: '<path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>',
+  cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  home: '<path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/>',
+  list: '<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>',
+  route: '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h9a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  mic: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M6 10v2a6 6 0 0 0 12 0v-2M12 18v4M9 22h6"/>',
+  arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  back: '<path d="M20 12H4m6-6-6 6 6 6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/>',
+  pill: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="m9.5 9.5 5 5"/>',
+  bread: '<path d="M5 11a4 4 0 0 1 2-7h10a4 4 0 0 1 2 7v8H5Z"/><path d="M9 11v8M15 11v8"/>',
+  tool: '<path d="M14 7a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2Z"/>',
+  dots: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  store: '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11Z"/><path d="M5 13v7h14v-7"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 5.2l.1.1A1.7 1.7 0 0 0 9 5V5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1A2 2 0 1 1 18.8 9l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+  upload: '<path d="M12 16V5m-5 5 5-5 5 5M5 20h14"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  map: '<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14M15 6v14"/>',
+  up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>',
+  left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/>',
+  wallet: '<path d="M4 7h15v12H4Z"/><path d="M4 7V5h12v2M15 13h2"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/>',
+  gift: '<rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8Zm0 0s2-5 4.5-3.5S15 8 12 8Z"/>',
+  paw: '<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 2-4 1-4-2Z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
+};
+const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.bag}</svg>`;
+const LIST_ICONS = ['home', 'bag', 'cart', 'pill', 'tool', 'gift', 'paw', 'leaf'];
+const NAV = [['hoy', 'home', 'Hoy'], ['listas', 'list', 'Listas'], ['salidas', 'route', 'Salidas'], ['historial', 'clock', 'Historial']];
+
+const ui = { tab: 'hoy', listId: null, filter: 'pending', viewSalida: null, month: null, sheets: [], night: false, installEvt: null };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+let saveTimer = null;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar: almacenamiento lleno'); }
+}
+function commit() { save(); render(); }
+
+/* ------------------------------------------------- tema */
+function isDark() {
+  const t = S.settings.theme;
+  if (t === 'dark') return true;
+  if (t === 'light') return false;
+  if (t === 'schedule') { const h = new Date().getHours(); return h >= 20 || h < 7; }
+  if (NATIVE && NATIVE.isNight) { try { return NATIVE.isNight() === 'true'; } catch (e) { } }
+  return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyTheme() {
+  const dark = isDark();
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const meta = $('meta[name=theme-color]'); if (meta) meta.content = dark ? '#121713' : '#f8f6f0';
+  if (NATIVE && NATIVE.setBars) try { NATIVE.setBars(String(dark)); } catch (e) { }
+}
+
+/* ------------------------------------------------- utilidades UI */
+let toastTimer;
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+}
+function haptic() { if (NATIVE && NATIVE.haptic) try { NATIVE.haptic(); } catch (e) { } else if (navigator.vibrate) navigator.vibrate(8); }
+const storeOpts = sel => S.stores.map(s => `<option value="${s.id}"${s.id === sel ? ' selected' : ''}>${esc(s.name)}</option>`).join('') + '<option value="__new">+ Nueva tienda…</option>';
+const listOpts = sel => S.lists.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
+const unitOpts = sel => UNIT_LIST.map(u => `<option value="${u}"${u === sel ? ' selected' : ''}>${u || '—'}</option>`).join('');
+const greetName = () => S.settings.name ? ', ' + esc(S.settings.name) : '';
+function visibleItems(filterFn) {
+  const cutoff = Date.now() - 30 * 86400000;
+  return S.items.filter(i => (!i.done || (!i.hidden && i.doneAt > cutoff)) && (!filterFn || filterFn(i)));
+}
+
+/* ------------------------------------------------- fila de mandado */
+function taskRow(it, opts = {}) {
+  const meta = [];
+  if (it.note) meta.push(esc(it.note));
+  if (opts.showList && list(it.listId)) meta.push(esc(list(it.listId).name));
+  const p = lastPrice(it);
+  let right = '';
+  if (opts.price) {
+    right = `<button class="pricechip${it.price ? ' set' : ''}" data-act="price" data-id="${it.id}">${it.price ? clp(it.price) + (it.qty && it.unit !== 'g' && it.qty !== 1 ? ' c/u' : '') : (p ? '≈ ' + clp(p) : '+ precio')}</button>`;
+  } else {
+    const tags = [];
+    if (opts.showStore !== false) tags.push(`<span class="tag">${esc(store(it.storeId).name)}</span>`);
+    if (it.salidaId && !it.done && salida(it.salidaId) && salida(it.salidaId).status === 'activa') tags.push('<span class="tag accent">En salida</span>');
+    right = tags.join(' ');
+  }
+  return `<div class="task${it.done ? ' done' : ''}">
+    <button class="check" data-act="toggle" data-id="${it.id}" aria-pressed="${it.done}" aria-label="${it.done ? 'Desmarcar' : 'Completar'} ${esc(it.name)}"><span>${it.done ? icon('check') : ''}</span></button>
+    <button class="body" data-act="editItem" data-id="${it.id}"><div class="name">${esc(itemLabel(it))}</div>${meta.length ? `<div class="mini muted">${meta.join(' · ')}</div>` : ''}${!opts.price && p ? `<div class="mini muted">≈ ${clp(itemTotal(it))}</div>` : ''}</button>
+    <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${right}</div></div>`;
+}
+function grouped(items, opts = {}) {
+  const by = {};
+  for (const it of items) (by[it.storeId] || (by[it.storeId] = [])).push(it);
+  const order = S.stores.map(s => s.id).filter(id => by[id]);
+  return order.map(id => `<div class="group"><div class="group-h">${icon(store(id).icon || 'store')}${esc(store(id).name)} <span class="muted" style="font-weight:500;text-transform:none;letter-spacing:0">· ${by[id].filter(i => !i.done).length}</span></div>${by[id].map(i => taskRow(i, Object.assign({ showStore: false }, opts))).join('')}</div>`).join('');
+}
+const quickAdd = (listId, ph) => `<form class="quick" data-form="quick" data-list="${listId || ''}"><input name="q" placeholder="${ph || 'Ej. 2 kg de tomates en la feria'}" autocomplete="off" maxlength="200" aria-label="Agregar mandado"><button type="button" data-act="voice" data-list="${listId || ''}" aria-label="Dictar por voz">${icon('mic')}</button><button class="go" type="submit" aria-label="Agregar">${icon('plus')}</button></form>`;
+
+/* ------------------------------------------------- pantallas */
+function screenHoy() {
+  const pend = S.items.filter(i => !i.done);
+  const act = activeSalida();
+  const now = new Date();
+  let hero;
+  if (act) {
+    const its = salidaItems(act), done = its.filter(i => i.done).length, spent = spentOf(act);
+    hero = `<div class="hero"><div class="eyebrow">Salida en curso</div><h3>${esc(act.name)}</h3><div class="mini muted">${act.stops.length} parada${act.stops.length === 1 ? '' : 's'} · ${done} de ${its.length} mandados listos</div>
+      <div class="stats"><div><span class="mini muted">Gastado</span><b>${clp(spent)}</b></div>${act.budget ? `<div><span class="mini muted">Disponible</span><b>${clp(act.budget - spent)}</b></div>` : ''}</div>
+      <button class="primary" data-act="tab" data-tab="salidas">Continuar salida ${icon('arrow')}</button></div>`;
+  } else {
+    const nStores = new Set(pend.filter(i => !i.salidaId).map(i => i.storeId)).size;
+    const est = estimate(pend);
+    hero = `<div class="hero"><div class="eyebrow">Plan del día</div><h3>${pend.length ? 'Un paseo. Todo resuelto.' : 'Nada pendiente. Disfruta.'}</h3>
+      <div class="mini muted">${pend.length ? `${nStores} tienda${nStores === 1 ? '' : 's'} · ${pend.length} mandado${pend.length === 1 ? '' : 's'}${est.known ? ` · estimado ${clp(est.sum)}` : ''}` : 'Agrega lo que necesitas con el botón + o por voz.'}</div>
+      ${pend.length ? `<button class="primary" data-act="prepSalida">Preparar salida ${icon('arrow')}</button>` : ''}</div>`;
+  }
+  const show = pend.slice(0, 8);
+  return `<div class="eyebrow">${DAYS[now.getDay()]} · Hola${greetName()}</div><h1>Un día más ligero.</h1><div class="sub">Haz espacio para lo que importa.</div>
+  <div class="cols"><div>${hero}${installCard()}
+    <div class="section"><h2>Tus listas</h2><span>Todo en su lugar</span></div>${listTiles(4)}</div>
+  <div><div class="section"><h2>Para hoy</h2><span>${pend.length} pendiente${pend.length === 1 ? '' : 's'}</span></div>
+    ${show.length ? show.map(i => taskRow(i, { showList: true })).join('') : `<div class="empty">${icon('check')}¡Todo listo! No quedan pendientes.</div>`}
+    ${pend.length > 8 ? `<button class="linkbtn" data-act="tab" data-tab="listas">Ver los ${pend.length} pendientes →</button>` : ''}
+    ${quickAdd('', 'Agregar rápido: “pan, leche y 2 kg de papas”')}</div></div>`;
+}
+function installCard() {
+  if (NATIVE || !ui.installEvt || !S.settings.installHint) return '';
+  return `<div class="card row"><div class="grow"><b>Instala Mandaditos</b><div class="mini muted">Úsala como app, incluso sin conexión.</div></div><button class="primary" data-act="install">Instalar</button><button class="iconbtn" data-act="hideInstall" aria-label="Ocultar">${icon('close')}</button></div>`;
+}
+function listTiles(max) {
+  const ls = max ? S.lists.slice(0, max) : S.lists;
+  return `<div class="grid2">${ls.map(l => {
+    const n = S.items.filter(i => i.listId === l.id && !i.done).length;
+    return `<button class="tile" data-act="openList" data-id="${l.id}">${icon(l.icon || 'list')}<b>${esc(l.name)}</b><span class="mini muted">${n ? n + ' pendiente' + (n === 1 ? '' : 's') : 'Sin pendientes'}</span></button>`;
+  }).join('')}${!max || S.lists.length <= max ? `<button class="tile add" data-act="newList">${icon('plus')}<span class="mini">Nueva lista</span></button>` : ''}</div>`;
+}
+function screenListas() {
+  if (ui.listId && list(ui.listId)) return screenList(list(ui.listId));
+  const pend = S.items.filter(i => !i.done);
+  return `<div class="eyebrow">Comparte lo cotidiano</div><h1>Tus listas.</h1><div class="sub">Una lista guarda lo que necesitas; la salida lo junta todo.</div>
+  <div style="margin-top:18px">${listTiles()}</div>
+  <div class="btnrow"><button class="secondary" data-act="importList">${icon('upload')} Importar lista</button></div>
+  <div class="section"><h2>Todos los pendientes</h2><span>por tienda</span></div>
+  ${pend.length ? grouped(pend, { showList: true }) : `<div class="empty">${icon('list')}No hay pendientes en ninguna lista.</div>`}`;
+}
+function screenList(l) {
+  const all = visibleItems(i => i.listId === l.id);
+  const items = ui.filter === 'pending' ? all.filter(i => !i.done) : all;
+  const doneN = all.filter(i => i.done).length;
+  return `<button class="linkbtn" data-act="backLists" style="padding-left:0">${icon('back')} Listas</button>
+  <div class="row between"><div class="grow"><h1>${esc(l.name)}.</h1><div class="sub">${all.length - doneN} pendiente${all.length - doneN === 1 ? '' : 's'} · ${doneN} completado${doneN === 1 ? '' : 's'}</div></div>
+  <button class="iconbtn" data-act="editList" data-id="${l.id}" aria-label="Editar lista">${icon('edit')}</button></div>
+  <div class="pills"><button class="pill" data-act="filter" data-f="pending" aria-pressed="${ui.filter === 'pending'}">Pendientes</button><button class="pill" data-act="filter" data-f="all" aria-pressed="${ui.filter === 'all'}">Todos</button></div>
+  ${quickAdd(l.id)}
+  ${items.length ? grouped(items) : `<div class="empty">${icon('check')}${ui.filter === 'pending' ? 'Sin pendientes en esta lista.' : 'Lista vacía.'}<br>Escribe arriba o usa el micrófono.</div>`}
+  <div class="hero"><div class="mini">Comparte una lista, no tu ubicación.</div><div class="mini muted">Se envía como texto (WhatsApp u otra app). Quien la reciba puede importarla en su Mandaditos.</div>
+  <button class="primary" data-act="shareList" data-id="${l.id}">Compartir lista ${icon('share')}</button></div>
+  ${doneN ? `<button class="linkbtn wide" data-act="clearDone" data-id="${l.id}">Quitar completados de la lista</button>` : ''}`;
+}
+function screenSalidas() {
+  const act = ui.viewSalida ? salida(ui.viewSalida) : activeSalida();
+  if (act) return screenSalida(act);
+  const pend = S.items.filter(i => !i.done);
+  const recent = S.salidas.filter(s => s.status === 'hecha').sort((a, b) => b.finishedAt - a.finishedAt).slice(0, 5);
+  return `<div class="eyebrow">Tu recorrido, a tu ritmo</div><h1>Una salida.<br>Todo más cerca.</h1><div class="sub">Junta mandados de todas tus listas, ordenados por tienda.</div>
+  <div class="hero"><div class="eyebrow">Nueva salida</div><h3>${pend.length} mandado${pend.length === 1 ? '' : 's'} pendiente${pend.length === 1 ? '' : 's'}</h3>
+  <div class="mini muted">${new Set(pend.map(i => i.storeId)).size} tienda(s) · presupuesto sugerido ${clp(S.settings.budget)}</div>
+  ${pend.length ? `<button class="primary" data-act="prepSalida">Preparar salida ${icon('arrow')}</button>` : '<div class="mini" style="margin-top:12px">Agrega mandados para planificar una salida.</div>'}</div>
+  <div class="section"><h2>Salidas recientes</h2><span><button class="linkbtn" data-act="tab" data-tab="historial">Ver historial</button></span></div>
+  ${recent.length ? recent.map(histRow).join('') : `<div class="empty">${icon('route')}Aún no tienes salidas terminadas.</div>`}`;
+}
+function screenSalida(s) {
+  const its = salidaItems(s), spent = spentOf(s), est = estimate(its.filter(i => !i.done));
+  const doneEst = its.filter(i => i.done).reduce((a, i) => a + (itemTotal(i) || 0), 0);
+  const live = s.status === 'activa';
+  const pct = s.budget ? Math.min(100, spent / s.budget * 100) : 0;
+  const markPct = s.budget ? Math.min(100, (spent + est.sum) / s.budget * 100) : 0;
+  const noAddr = s.stops.filter(st => !store(st.storeId).addr).length;
+  const budgetCard = `<div class="card budget"><div class="row between"><b>Gastos de la salida</b><button class="linkbtn" data-act="${live ? 'editBudget' : 'noop'}" data-id="${s.id}">${s.budget ? 'Presupuesto ' + clp(s.budget) : (live ? '+ Presupuesto' : '')}</button></div>
+    <div class="amount">${clp(spent)} <span class="mini muted" style="font-weight:400;letter-spacing:0">registrados</span></div>
+    ${s.budget ? `<div class="bar"><i class="${spent > s.budget ? 'over' : ''}" style="width:${pct}%"></i>${live && est.sum ? `<em style="left:${markPct}%"></em>` : ''}</div><div class="mini muted">Disponible: <b style="color:var(${spent > s.budget ? '--warn' : '--ink'})">${clp(s.budget - spent)}</b>${live && est.known ? ` · Falta comprar ≈ ${clp(est.sum)}` : ''}</div>` : ''}
+    ${live && (est.known || doneEst) ? `<div class="mini muted" style="margin-top:6px">Estimado total por precios conocidos: ${clp(est.sum + doneEst)} (${est.known + its.filter(i => i.done && lastPrice(i) != null).length} de ${its.length} con precio)</div>` : ''}
+    ${live && s.budget && spent + est.sum > s.budget ? `<div class="note warn">Con lo que falta, la salida superaría el presupuesto en ${clp(spent + est.sum - s.budget)}.</div>` : ''}</div>`;
+  const routeCard = live ? `<div class="card"><div class="row between"><b>Ruta</b><div class="seg" style="flex:0 0 auto"><button data-act="travel" data-m="driving" aria-pressed="${S.settings.travel === 'driving'}">Auto</button><button data-act="travel" data-m="walking" aria-pressed="${S.settings.travel === 'walking'}">A pie</button><button data-act="travel" data-m="transit" aria-pressed="${S.settings.travel === 'transit'}">Micro</button></div></div>
+    <button class="primary wide" style="margin-top:12px" data-act="maps" data-id="${s.id}">${icon('map')} Abrir ruta en Google Maps</button>
+    ${noAddr ? `<div class="note">${noAddr} tienda(s) sin dirección: Maps buscará por nombre. <button class="linkbtn" data-act="settings" style="min-height:0;padding:0">Agregar direcciones</button></div>` : ''}</div>` : '';
+  const stops = s.stops.map((st, i) => {
+    const so = store(st.storeId), si = stopItems(s, st.storeId);
+    const sub = st.exp.reduce((a, e) => a + e.amt, 0);
+    const pendN = si.filter(x => !x.done).length;
+    return `<div class="stop${!pendN && si.length ? ' closed' : ''}"><div class="row"><span class="stopnum">${i + 1}</span><div class="grow"><b>${esc(so.name)}</b><div class="mini muted">${so.addr ? esc(so.addr) : 'Sin dirección'} · ${si.length - pendN}/${si.length} listos</div></div>
+      ${live ? `<button class="mv" data-act="mvStop" data-id="${s.id}" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Subir parada">${icon('up')}</button><button class="mv" data-act="mvStop" data-id="${s.id}" data-i="${i}" data-d="1" ${i === s.stops.length - 1 ? 'disabled' : ''} aria-label="Bajar parada">${icon('down')}</button>` : ''}</div>
+      <div style="margin-top:6px">${si.map(x => taskRow(x, { price: true })).join('') || '<div class="mini muted" style="padding:8px 0">Sin mandados en esta parada.</div>'}</div>
+      ${st.exp.map(e => `<div class="exp">${icon('receipt')}<div class="grow"><b>${clp(e.amt)}</b>${e.note ? ' · ' + esc(e.note) : ''}<div class="mini muted">${new Date(e.at).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}</div></div>${e.photo ? `<button data-act="viewPhoto" data-id="${e.id}" aria-label="Ver boleta">${icon('image')}</button>` : ''}${live ? `<button data-act="editExp" data-sid="${s.id}" data-i="${i}" data-id="${e.id}" aria-label="Editar gasto">${icon('edit')}</button>` : ''}</div>`).join('')}
+      ${live ? `<button class="secondary wide" style="margin-top:8px" data-act="addExp" data-sid="${s.id}" data-i="${i}">${icon('plus')} Registrar gasto${sub ? ' · ' + clp(sub) : ''}</button>` : (sub ? `<div class="mini" style="text-align:right;margin-top:6px">Subtotal ${clp(sub)}</div>` : '')}</div>`;
+  }).join('');
+  return `${!live || ui.viewSalida ? `<button class="linkbtn" data-act="closeSalidaView" style="padding-left:0">${icon('back')} Volver</button>` : ''}
+  <div class="eyebrow">${live ? 'Salida en curso' : 'Salida terminada · ' + fmtDate(s.finishedAt)}</div><h1>${esc(s.name)}</h1>
+  <div class="cols"><div>${budgetCard}${routeCard}</div><div>${stops}
+  ${live ? `<button class="secondary wide" data-act="addToSalida" data-id="${s.id}">${icon('plus')} Agregar mandados a esta salida</button>
+  <div class="btnrow"><button class="primary" data-act="finishSalida" data-id="${s.id}">${icon('check')} Terminar salida</button></div>
+  <button class="linkbtn wide danger" data-act="cancelSalida" data-id="${s.id}">Cancelar salida</button>` : `<button class="linkbtn wide danger" data-act="deleteSalida" data-id="${s.id}">Eliminar del historial</button>`}</div></div>`;
+}
+function histRow(s) {
+  const sp = spentOf(s);
+  return `<button class="histitem" data-act="viewSalida" data-id="${s.id}"><span class="stopnum">${icon('route')}</span><div class="grow"><b>${esc(s.name)}</b><div class="mini muted">${fmtDate(s.finishedAt)} · ${s.stops.length} parada(s) · ${s.count || 0} mandado(s)</div></div><div style="text-align:right"><b>${clp(sp)}</b>${s.budget ? `<div class="mini ${sp > s.budget ? 'danger' : 'muted'}">${sp > s.budget ? '+' + clp(sp - s.budget) : clp(s.budget - sp) + ' bajo'}</div>` : ''}</div></button>`;
+}
+function screenHistorial() {
+  const mk = ui.month ?? monthKey(Date.now());
+  const m = monthSummary(mk);
+  const stores = Object.entries(m.byStore).sort((a, b) => b[1] - a[1]);
+  const max = stores.length ? stores[0][1] : 1;
+  const doneLoose = m.done.slice().sort((a, b) => b.doneAt - a.doneAt).slice(0, 15);
+  return `<div class="eyebrow">Lo que ya resolviste</div><h1>Pequeños logros.<br>Más tranquilidad.</h1>
+  <div class="monthnav"><button data-act="month" data-d="-1" aria-label="Mes anterior">${icon('left')}</button><b>${monthLabel(mk)}</b><button data-act="month" data-d="1" aria-label="Mes siguiente" ${mk >= monthKey(Date.now()) ? 'disabled' : ''}>${icon('right')}</button></div>
+  <div class="cols"><div>
+  <div class="stat" style="margin-top:14px"><div><span class="mini muted">Gastado</span><b>${clp(m.spent)}</b></div><div><span class="mini muted">Salidas</span><b>${m.sal.length}</b></div><div><span class="mini muted">Promedio por salida</span><b>${clp(m.avg)}</b></div><div><span class="mini muted">Mandados resueltos</span><b>${m.done.length}</b></div></div>
+  ${m.budget ? `<div class="card"><div class="row between"><b>Presupuesto vs gasto</b><span class="mini muted">${clp(m.spent)} / ${clp(m.budget)}</span></div><div class="bar"><i class="${m.spent > m.budget ? 'over' : ''}" style="width:${Math.min(100, m.spent / m.budget * 100)}%"></i></div><div class="mini ${m.spent > m.budget ? 'danger' : 'muted'}">${m.spent > m.budget ? 'Sobre presupuesto por ' + clp(m.spent - m.budget) : 'Ahorro frente al presupuesto: ' + clp(m.budget - m.spent)}</div></div>` : ''}
+  ${stores.length ? `<div class="card"><b>Gasto por tienda</b>${stores.map(([id, v]) => `<div class="hbar"><span class="t">${esc(store(id).name)}</span><span class="b"><i style="width:${v / max * 100}%"></i></span><span class="v">${clp(v)}</span></div>`).join('')}</div>` : ''}
+  <div class="btnrow"><button class="primary" data-act="export" data-scope="month">${icon('download')} Excel del mes</button><button class="secondary" data-act="export" data-scope="all">Todo el historial</button></div>
+  </div><div>
+  <div class="section"><h2>Salidas del mes</h2><span>${m.sal.length}</span></div>
+  ${m.sal.length ? m.sal.slice().sort((a, b) => b.finishedAt - a.finishedAt).map(histRow).join('') : `<div class="empty">${icon('route')}Sin salidas terminadas este mes.</div>`}
+  <div class="section"><h2>Mandados completados</h2><span>${m.done.length}</span></div>
+  ${doneLoose.length ? doneLoose.map(i => `<div class="task"><span style="color:var(--accent);padding:12px">${icon('check')}</span><div class="grow"><b>${esc(itemLabel(i))}</b><div class="mini muted">${fmtDate(i.doneAt)} · ${esc(store(i.storeId).name)}${i.price ? ' · ' + clp(i.price) : ''}</div></div></div>`).join('') : `<div class="empty">Todavía no has completado mandados este mes.</div>`}
+  </div></div>`;
+}
+function screenAjustes() {
+  const th = S.settings.theme;
+  return `<button class="linkbtn" data-act="tab" data-tab="hoy" style="padding-left:0">${icon('back')} Volver</button><h1>Ajustes.</h1>
+  <div class="cols"><div>
+  <div class="card"><b>Apariencia</b><div class="mini muted" style="margin:4px 0 10px">Automático sigue el modo oscuro del teléfono.</div>
+   <div class="seg">${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro'], ['schedule', '20:00–07:00']].map(([v, t]) => `<button data-act="theme" data-v="${v}" aria-pressed="${th === v}">${t}</button>`).join('')}</div></div>
+  <div class="card"><b>Preferencias</b>
+   <label class="f" for="setName">Tu nombre (saludo)</label><input class="in" id="setName" value="${esc(S.settings.name)}" maxlength="30" data-change="setName">
+   <label class="f" for="setBudget">Presupuesto sugerido por salida (CLP)</label><input class="in" id="setBudget" inputmode="numeric" value="${clp(S.settings.budget)}" data-change="setBudget"></div>
+  <div class="card"><div class="row between"><b>Tiendas</b><button class="linkbtn" data-act="editStore" data-id="">+ Agregar</button></div><div class="mini muted">Agrega la dirección para que la ruta en Maps sea exacta.</div>
+   ${S.stores.map(s => `<div class="setrow">${icon(s.icon || 'store')}<div class="grow"><b>${esc(s.name)}</b><div class="mini muted">${s.addr ? esc(s.addr) : 'Sin dirección'}</div></div><button class="iconbtn" data-act="editStore" data-id="${s.id}" aria-label="Editar ${esc(s.name)}">${icon('edit')}</button></div>`).join('')}</div>
+  </div><div>
+  <div class="card"><b>Datos</b>
+   <div class="setrow">${icon('download')}<div class="grow">Respaldo completo<div class="mini muted">Archivo .json con listas, salidas y precios (sin fotos)</div></div><button class="secondary" data-act="backup">Guardar</button></div>
+   <div class="setrow">${icon('upload')}<div class="grow">Restaurar respaldo<div class="mini muted">Reemplaza los datos actuales</div></div><label class="secondary" style="cursor:pointer">Abrir<input type="file" accept="application/json,.json" data-change="restore" hidden></label></div>
+   <div class="setrow">${icon('receipt')}<div class="grow">Exportar gastos a Excel<div class="mini muted">Resumen, Salidas, Gastos, Mandados y Precios</div></div><button class="secondary" data-act="export" data-scope="all">Excel</button></div>
+   ${!NATIVE && ui.installEvt ? `<div class="setrow">${icon('download')}<div class="grow">Instalar como app</div><button class="primary" data-act="install">Instalar</button></div>` : ''}
+   <div class="setrow">${icon('trash')}<div class="grow danger">Borrar todos mis datos</div><button class="secondary danger" data-act="wipe">Borrar</button></div></div>
+  <div class="card"><b>Acerca de Mandaditos</b><div class="mini muted" style="margin-top:6px">Tus datos se guardan solo en este ${NATIVE ? 'teléfono' : 'navegador'}. No hay cuentas ni servidores. ${NATIVE ? 'App Android' : 'Versión web (PWA)'} · v${VERSION}</div></div>
+  <div class="copy">© 2026 Mandaditos<br>Todos los derechos reservados.<br>v${VERSION}</div>
+  </div></div>`;
+}
+
+/* ------------------------------------------------- render */
+function render() {
+  applyTheme();
+  const tab = ui.tab;
+  const navBtns = (cls) => NAV.map(([id, ic, t]) => `<button class="${cls}" data-act="tab" data-tab="${id}" ${tab === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${t}</span></button>`).join('');
+  $('#nav').innerHTML = navBtns('');
+  $('#side').innerHTML = `<div class="wordmark"><span class="logo">${icon('bag')}</span>mandaditos</div>${navBtns('navb')}<div style="flex:1"></div><button class="navb" data-act="tab" data-tab="ajustes" ${tab === 'ajustes' ? 'aria-current="page"' : ''}>${icon('gear')}<span>Ajustes</span></button>`;
+  const html = tab === 'listas' ? screenListas() : tab === 'salidas' ? screenSalidas() : tab === 'historial' ? screenHistorial() : tab === 'ajustes' ? screenAjustes() : screenHoy();
+  const scr = $('#screen');
+  scr.innerHTML = `<div class="screen">${html}</div>`;
+  $('#fab').style.display = (tab === 'ajustes' || tab === 'historial') ? 'none' : '';
+}
+
+/* ------------------------------------------------- hojas (bottom sheets) */
+function openSheet(html, onMount) {
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>${html}</div>`;
+  ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+  $('#layer').appendChild(ov);
+  ui.sheets.push(ov);
+  if (onMount) onMount(ov.firstElementChild);
+  const f = ov.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 60);
+  return ov.firstElementChild;
+}
+function closeSheet() { const ov = ui.sheets.pop(); if (ov) ov.remove(); }
+function closeAll() { while (ui.sheets.length) closeSheet(); }
+const sheetHead = (title, sub) => `<div class="row" style="align-items:flex-start"><div class="grow"><h3>${title}</h3>${sub ? `<div class="mini muted">${sub}</div>` : ''}</div><button type="button" class="close" data-act="closeSheet" aria-label="Cerrar">${icon('close')}</button></div>`;
+function confirmSheet(title, text, okText, onOk, danger) {
+  const sh = openSheet(`${sheetHead(title)}<p class="sub">${text}</p><div class="btnrow"><button class="secondary" data-act="closeSheet">Volver</button><button class="primary" id="okBtn" ${danger ? 'style="background:var(--warn);color:#fff"' : ''}>${okText}</button></div>`);
+  sh.querySelector('#okBtn').onclick = () => { closeSheet(); onOk(); };
+}
+
+/* Agregar / editar mandado */
+function itemSheet(it, defaults = {}) {
+  const isNew = !it;
+  const v = it || Object.assign({ name: '', qty: null, unit: '', note: '', storeId: '', listId: ui.listId || (S.lists[0] && S.lists[0].id) }, defaults);
+  const p = it ? lastPrice(it) : null;
+  const sh = openSheet(`<form data-form="item">${sheetHead(isNew ? 'Un pendiente menos<br>en tu cabeza.' : 'Editar mandado')}
+    <label class="f" for="iName">¿Qué necesitas?</label>
+    <div class="quick" style="margin:0"><input class="in" id="iName" name="name" value="${esc(v.name)}" placeholder="Ej. 2 kg de tomates en la feria" maxlength="120" autocomplete="off" required ${isNew ? 'autofocus' : ''}><button type="button" data-act="voiceInto" aria-label="Dictar">${icon('mic')}</button></div>
+    <div class="preview" id="iPrev">${isNew ? 'Puedes escribir varios separados por coma: “pan, leche y huevos”.' : ''}</div>
+    <div class="inrow"><div><label class="f" for="iQty">Cantidad</label><input class="in" id="iQty" name="qty" inputmode="decimal" value="${v.qty != null ? fmtQty(v.qty) : ''}" placeholder="1"></div>
+    <div><label class="f" for="iUnit">Unidad</label><select class="in" id="iUnit" name="unit">${unitOpts(v.unit)}</select></div></div>
+    <label class="f" for="iNote">Nota</label><input class="in" id="iNote" name="note" value="${esc(v.note)}" placeholder="Ej. sin lactosa · marca X" maxlength="120">
+    <div class="inrow"><div><label class="f" for="iStore">Tienda</label><select class="in" id="iStore" name="storeId">${isNew && !v.storeId ? '<option value="">Automática</option>' : ''}${storeOpts(v.storeId)}</select></div>
+    <div><label class="f" for="iList">Lista</label><select class="in" id="iList" name="listId">${listOpts(v.listId)}</select></div></div>
+    ${!isNew ? `<label class="f" for="iPrice">Precio unitario (CLP)</label><input class="in" id="iPrice" name="price" inputmode="numeric" value="${it.price ? clp(it.price) : ''}" placeholder="${p ? 'Último: ' + clp(p) : 'Opcional'}">` : ''}
+    ${isNew && activeSalida() ? `<label class="chk"><input type="checkbox" name="toSalida" checked> Agregar también a la salida en curso</label>` : ''}
+    <button class="primary wide" type="submit" style="margin-top:16px">${isNew ? 'Agregar a mi lista ' + icon('plus') : 'Guardar cambios'}</button>
+    ${!isNew ? `<button type="button" class="linkbtn wide danger" data-act="deleteItem" data-id="${it.id}">Eliminar mandado</button>` : ''}</form>`);
+  const nameIn = sh.querySelector('#iName');
+  if (isNew) nameIn.addEventListener('input', () => {
+    const ps = parseMany(nameIn.value);
+    sh.querySelector('#iPrev').textContent = ps.length > 1 ? `Se agregarán ${ps.length}: ${ps.map(itemLabel).join(' · ')}` : (ps[0] && (ps[0].qty != null || ps[0].note || ps[0].storeId) ? 'Detectado: ' + itemLabel(ps[0]) + (ps[0].note ? ' (' + ps[0].note + ')' : '') + (ps[0].storeId ? ' en ' + store(ps[0].storeId).name : '') : '');
+  });
+  sh.querySelector('#iStore').addEventListener('change', e => { if (e.target.value === '__new') storeSheet(null, id => { e.target.innerHTML = storeOpts(id); }); });
+  sh.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const name = String(fd.get('name') || '').trim();
+    if (!name) { nameIn.focus(); return; }
+    const qtyTxt = String(fd.get('qty') || '').trim().replace(',', '.');
+    const qty = qtyTxt ? parseFloat(qtyTxt) : null;
+    const unit = String(fd.get('unit') || ''), note = String(fd.get('note') || '').trim();
+    let storeId = String(fd.get('storeId') || ''); if (storeId === '__new') storeId = '';
+    const listId = String(fd.get('listId') || '');
+    if (isNew) {
+      const ps = parseMany(name);
+      const manual = qty != null || unit || note;
+      if (ps.length > 1 && !manual) {
+        ps.forEach(p => addItem(Object.assign(p, { storeId: storeId || p.storeId, toSalida: fd.get('toSalida') }), listId));
+        toast(`${ps.length} mandados agregados`);
+      } else {
+        const p = ps.length === 1 && !manual ? ps[0] : { name: cap(name), qty: isNaN(qty) ? null : qty, unit, note };
+        if (storeId) p.storeId = storeId;
+        p.toSalida = fd.get('toSalida');
+        addItem(p, listId);
+        toast('Agregado: ' + itemLabel(p));
+      }
+      haptic();
+    } else {
+      const oldStore = it.storeId;
+      it.name = cap(name); it.qty = qty != null && !isNaN(qty) ? qty : null; it.unit = unit; it.note = note; it.listId = listId || it.listId;
+      if (storeId && storeId !== oldStore) { it.storeId = storeId; S.learn[keyOf(it.name)] = storeId; const s = it.salidaId && salida(it.salidaId); if (s && s.status === 'activa') ensureStop(s, storeId); }
+      const pr = digits(fd.get('price'));
+      if (fd.has('price')) setPrice(it, pr);
+    }
+    closeSheet(); commit();
+  };
+}
+function storeSheet(st, cb) {
+  const isNew = !st;
+  const sh = openSheet(`<form>${sheetHead(isNew ? 'Nueva tienda' : 'Editar tienda')}
+    <label class="f" for="sName">Nombre</label><input class="in" id="sName" value="${esc(st ? st.name : '')}" maxlength="40" required autofocus placeholder="Ej. Jumbo Kennedy">
+    <label class="f" for="sAddr">Dirección o referencia para Maps</label><input class="in" id="sAddr" value="${esc(st ? st.addr : '')}" maxlength="160" placeholder="Ej. Av. Kennedy 9001, Las Condes">
+    <div class="mini muted" style="margin-top:6px">Tip: copia la dirección desde Google Maps para que la ruta sea exacta.</div>
+    <button class="primary wide" type="submit" style="margin-top:16px">Guardar</button>
+    ${st && st.id !== 'otro' ? `<button type="button" class="linkbtn wide danger" id="delStore">Eliminar tienda</button>` : ''}</form>`);
+  sh.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const name = sh.querySelector('#sName').value.trim(), addr = sh.querySelector('#sAddr').value.trim();
+    if (!name) return;
+    let id;
+    if (st) { st.name = name; st.addr = addr; id = st.id; }
+    else { id = uid(); S.stores.splice(Math.max(0, S.stores.length - 1), 0, { id, name: cap(name), icon: 'store', addr }); }
+    closeSheet(); save(); if (cb) cb(id); else render();
+  };
+  const del = sh.querySelector('#delStore');
+  if (del) del.onclick = () => confirmSheet('Eliminar tienda', `Los mandados de “${esc(st.name)}” pasarán a “Otro”.`, 'Eliminar', () => {
+    for (const i of S.items) if (i.storeId === st.id) i.storeId = 'otro';
+    for (const s of S.salidas) for (const x of s.stops) if (x.storeId === st.id) x.storeId = 'otro';
+    for (const k in S.learn) if (S.learn[k] === st.id) delete S.learn[k];
+    S.stores = S.stores.filter(x => x !== st); closeAll(); commit();
+  }, true);
+}
+function listSheet(l) {
+  const isNew = !l;
+  let ic = l ? l.icon : 'list';
+  const sh = openSheet(`<form>${sheetHead(isNew ? 'Nueva lista' : 'Editar lista')}
+    <label class="f" for="lName">Nombre</label><input class="in" id="lName" value="${esc(l ? l.name : '')}" maxlength="30" required autofocus placeholder="Ej. Mascotas, Oficina, Cumpleaños">
+    <label class="f">Ícono</label><div class="pills" style="margin:0">${LIST_ICONS.map(n => `<button type="button" class="pill" data-ic="${n}" aria-pressed="${n === ic}" aria-label="${n}">${icon(n)}</button>`).join('')}</div>
+    <button class="primary wide" type="submit" style="margin-top:16px">Guardar</button>
+    ${l && S.lists.length > 1 ? `<button type="button" class="linkbtn wide danger" id="delList">Eliminar lista</button>` : ''}</form>`);
+  $$('[data-ic]', sh).forEach(b => b.onclick = () => { ic = b.dataset.ic; $$('[data-ic]', sh).forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  sh.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const name = sh.querySelector('#lName').value.trim(); if (!name) return;
+    if (l) { l.name = cap(name); l.icon = ic; } else { const nl = { id: uid(), name: cap(name), icon: ic }; S.lists.push(nl); ui.listId = nl.id; ui.tab = 'listas'; }
+    closeSheet(); commit();
+  };
+  const del = sh.querySelector('#delList');
+  if (del) del.onclick = () => {
+    const n = S.items.filter(i => i.listId === l.id && !i.done).length;
+    confirmSheet('Eliminar lista', n ? `Tiene ${n} pendiente(s). Se moverán a “${esc(S.lists.find(x => x !== l).name)}”.` : '¿Eliminar esta lista?', 'Eliminar', () => {
+      const to = S.lists.find(x => x !== l).id;
+      for (const i of S.items) if (i.listId === l.id) i.listId = to;
+      S.lists = S.lists.filter(x => x !== l); ui.listId = null; closeAll(); commit();
+    }, true);
+  };
+}
+function prepSheet(addToId) {
+  const target = addToId ? salida(addToId) : null;
+  const pend = S.items.filter(i => !i.done && !i.salidaId);
+  if (!pend.length) { toast(target ? 'No hay más mandados pendientes para agregar' : 'No hay mandados pendientes'); return; }
+  const by = {};
+  for (const it of pend) (by[it.storeId] || (by[it.storeId] = [])).push(it);
+  const groups = S.stores.filter(s => by[s.id]).map(s => `<div class="group"><label class="chk" style="font-weight:700"><input type="checkbox" data-grp="${s.id}" checked> ${esc(s.name)} <span class="muted mini">(${by[s.id].length})</span></label>${by[s.id].map(i => `<label class="chk" style="padding-left:24px"><input type="checkbox" name="it" value="${i.id}" data-g="${s.id}" checked><span class="grow">${esc(itemLabel(i))}${i.note ? `<span class="mini muted"> · ${esc(i.note)}</span>` : ''}</span>${lastPrice(i) ? `<span class="mini muted">≈ ${clp(itemTotal(i))}</span>` : ''}</label>`).join('')}</div>`).join('');
+  const sh = openSheet(`<form>${sheetHead(target ? 'Agregar a la salida' : 'Preparar salida', 'Elige qué mandados harás. Se ordenan por tienda.')}
+    ${!target ? `<label class="f" for="pName">Nombre</label><input class="in" id="pName" placeholder="Salida del ${esc(fmtDay(Date.now()).toLowerCase())}" maxlength="50">
+    <label class="f" for="pBudget">Presupuesto (CLP)</label><input class="in" id="pBudget" inputmode="numeric" value="${S.settings.budget ? clp(S.settings.budget) : ''}">` : ''}
+    <div class="note" id="pEst"></div>${groups}
+    <button class="primary wide" type="submit" style="margin-top:16px">${target ? 'Agregar' : 'Comenzar salida'} ${icon('arrow')}</button></form>`);
+  const upd = () => {
+    const ids = $$('input[name=it]:checked', sh).map(x => x.value);
+    const est = estimate(S.items.filter(i => ids.includes(i.id)));
+    const stores = new Set(S.items.filter(i => ids.includes(i.id)).map(i => i.storeId)).size;
+    const b = target ? target.budget : digits((sh.querySelector('#pBudget') || {}).value);
+    sh.querySelector('#pEst').innerHTML = `<b>${ids.length}</b> mandado(s) · <b>${stores}</b> parada(s)` + (est.known ? ` · estimado <b>${clp(est.sum)}</b> (${est.known} de ${ids.length} con precio)` : ' · sin precios conocidos aún') + (b && est.sum > b ? `<br><span class="danger">El estimado supera el presupuesto en ${clp(est.sum - b)}.</span>` : '');
+  };
+  $$('[data-grp]', sh).forEach(g => g.onchange = () => { $$(`input[data-g="${g.dataset.grp}"]`, sh).forEach(x => x.checked = g.checked); upd(); });
+  $$('input[name=it]', sh).forEach(x => x.onchange = upd);
+  const bi = sh.querySelector('#pBudget'); if (bi) bi.oninput = () => { bi.value = digits(bi.value) ? clp(digits(bi.value)) : ''; upd(); };
+  upd();
+  sh.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const ids = $$('input[name=it]:checked', sh).map(x => x.value);
+    if (!ids.length) { toast('Elige al menos un mandado'); return; }
+    if (target) {
+      for (const it of S.items.filter(i => ids.includes(i.id))) { it.salidaId = target.id; ensureStop(target, it.storeId); }
+      toast(`${ids.length} mandado(s) agregados a la salida`);
+    } else {
+      createSalida(ids, sh.querySelector('#pName').value.trim(), digits(sh.querySelector('#pBudget').value));
+      toast('¡Salida lista! Buen recorrido.');
+    }
+    ui.tab = 'salidas'; ui.viewSalida = null; closeSheet(); commit(); haptic();
+  };
+}
+function priceSheet(it) {
+  const p = lastPrice(it);
+  const q = it.qty != null && it.unit !== 'g' ? it.qty : 1;
+  const sh = openSheet(`<form>${sheetHead('Precio de ' + esc(it.name), it.qty != null ? 'Cantidad: ' + esc(itemLabel(it).replace(it.name, '').trim()) : '')}
+    <label class="f" for="prIn">Precio unitario (CLP)${it.unit === 'kg' ? ' por kg' : it.unit === 'L' ? ' por litro' : ''}</label><input class="in" id="prIn" inputmode="numeric" value="${it.price ? clp(it.price) : ''}" placeholder="${p ? 'Último: ' + clp(p) : '$0'}" autofocus>
+    <div class="preview" id="prTot"></div>
+    ${S.prices[keyOf(it.name)] ? `<div class="mini muted">Último registrado: ${clp(S.prices[keyOf(it.name)].p)} el ${fmtDate(S.prices[keyOf(it.name)].d)} en ${esc(store(S.prices[keyOf(it.name)].st).name)}</div>` : ''}
+    <label class="chk"><input type="checkbox" id="prDone" ${it.done ? 'checked' : ''}> Marcar como comprado</label>
+    <div class="btnrow">${it.price ? '<button type="button" class="secondary" id="prClear">Quitar precio</button>' : ''}<button class="primary" type="submit">Guardar</button></div></form>`);
+  const inp = sh.querySelector('#prIn');
+  const upd = () => { const v = digits(inp.value); inp.value = v ? clp(v) : ''; sh.querySelector('#prTot').textContent = v && q !== 1 ? `Total: ${clp(v * q)}` : ''; };
+  inp.oninput = upd; upd();
+  sh.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    setPrice(it, digits(inp.value));
+    const d = sh.querySelector('#prDone').checked;
+    if (d !== it.done) { it.done = d; it.doneAt = d ? Date.now() : null; }
+    closeSheet(); commit();
+  };
+  const c = sh.querySelector('#prClear'); if (c) c.onclick = () => { it.price = null; closeSheet(); commit(); };
+}
+function expSheet(s, stopIdx, exp) {
+  const st = s.stops[stopIdx], so = store(st.storeId);
+  const bought = stopItems(s, st.storeId).filter(i => i.done && i.price);
+  const suggest = !exp && !st.exp.length ? bought.reduce((a, i) => a + itemTotal(i), 0) : 0;
+  let photo = null, hadPhoto = !!(exp && exp.photo), removePhoto = false;
+  const sh = openSheet(`<form>${sheetHead(exp ? 'Editar gasto' : 'Registrar gasto', esc(so.name))}
+    <label class="f" for="eAmt">Monto pagado (CLP)</label><input class="in" id="eAmt" inputmode="numeric" value="${exp ? clp(exp.amt) : (suggest ? clp(suggest) : '')}" placeholder="$0" autofocus>
+    ${suggest ? `<div class="mini muted" style="margin-top:6px">Sugerido por los precios de ${bought.length} mandado(s) comprados.</div>` : ''}
+    <label class="f" for="eNote">Nota</label><input class="in" id="eNote" value="${esc(exp ? exp.note : '')}" maxlength="80" placeholder="Ej. pagué con débito">
+    <label class="f">Foto de la boleta (opcional)</label>
+    <div class="row"><div id="ePrev">${hadPhoto ? '<span class="mini muted">Boleta guardada ✓</span>' : ''}</div><div class="grow"></div>
+    ${NATIVE ? `<button type="button" class="secondary" data-ph="camera">${icon('camera')} Cámara</button><button type="button" class="secondary" data-ph="gallery">${icon('image')}</button>` : `<label class="secondary" style="cursor:pointer">${icon('camera')} Foto<input type="file" accept="image/*" capture="environment" id="eFile" hidden></label>`}</div>
+    ${hadPhoto ? '<button type="button" class="linkbtn" id="eDelPh">Quitar foto</button>' : ''}
+    <button class="primary wide" type="submit" style="margin-top:16px">Guardar gasto</button>
+    ${exp ? '<button type="button" class="linkbtn wide danger" id="eDel">Eliminar gasto</button>' : ''}</form>`);
+  const amt = sh.querySelector('#eAmt');
+  amt.oninput = () => { const v = digits(amt.value); amt.value = v ? clp(v) : ''; };
+  const showPhoto = url => { photo = url; removePhoto = false; sh.querySelector('#ePrev').innerHTML = `<img class="thumb" src="${url}" alt="Boleta">`; };
+  $$('[data-ph]', sh).forEach(b => b.onclick = () => { ui.photoCb = showPhoto; try { NATIVE.pickPhoto(b.dataset.ph); } catch (e) { toast('No se pudo abrir la cámara'); } });
+  const fi = sh.querySelector('#eFile'); if (fi) fi.onchange = async () => { if (fi.files[0]) { try { showPhoto(await resizeImage(fi.files[0])); } catch (e) { toast('No se pudo leer la imagen'); } } };
+  const dp = sh.querySelector('#eDelPh'); if (dp) dp.onclick = () => { removePhoto = true; photo = null; sh.querySelector('#ePrev').innerHTML = '<span class="mini muted">Se quitará la foto</span>'; };
+  sh.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    const v = digits(amt.value);
+    if (!v) { toast('Ingresa el monto'); amt.focus(); return; }
+    const rec = exp || { id: uid(), at: Date.now(), photo: false };
+    rec.amt = v; rec.note = sh.querySelector('#eNote').value.trim();
+    if (photo) { try { await Photos.put(rec.id, photo); rec.photo = true; } catch (err) { toast('No se pudo guardar la foto'); } }
+    else if (removePhoto) { rec.photo = false; Photos.del(rec.id).catch(() => { }); }
+    if (!exp) st.exp.push(rec);
+    closeSheet(); commit(); haptic();
+  };
+  const del = sh.querySelector('#eDel');
+  if (del) del.onclick = () => { st.exp = st.exp.filter(x => x !== exp); if (exp.photo) Photos.del(exp.id).catch(() => { }); closeSheet(); commit(); };
+}
+function importSheet(text) {
+  const sh = openSheet(`<form>${sheetHead('Importar lista', 'Pega el texto que te enviaron (por ejemplo, desde WhatsApp).')}
+    <textarea class="in" id="imTxt" placeholder="🛒 *Hogar* — Mandaditos&#10;• 2 kg Tomates [Feria]&#10;• Leche (sin lactosa) [Supermercado]">${esc(text || '')}</textarea>
+    ${navigator.clipboard && navigator.clipboard.readText ? '<button type="button" class="linkbtn" id="imPaste">Pegar desde el portapapeles</button>' : ''}
+    <label class="f" for="imList">Agregar a</label><select class="in" id="imList"><option value="__new">Lista nueva (nombre del mensaje)</option>${listOpts('')}</select>
+    <div class="note" id="imPrev">Pega el texto para ver la vista previa.</div>
+    <button class="primary wide" type="submit" style="margin-top:16px">Importar</button></form>`);
+  const ta = sh.querySelector('#imTxt');
+  const upd = () => { const r = parseShared(ta.value); sh.querySelector('#imPrev').innerHTML = r.items.length ? `<b>${r.items.length}</b> mandado(s)${r.name ? ' de “' + esc(r.name) + '”' : ''}: ${r.items.slice(0, 6).map(i => esc(itemLabel(i))).join(' · ')}${r.items.length > 6 ? '…' : ''}` : 'No se reconocen mandados todavía.'; };
+  ta.oninput = upd; if (text) upd();
+  const pb = sh.querySelector('#imPaste'); if (pb) pb.onclick = async () => { try { ta.value = await navigator.clipboard.readText(); upd(); } catch (e) { toast('Pega con mantener presionado'); } };
+  sh.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const r = parseShared(ta.value);
+    if (!r.items.length) { toast('No hay mandados para importar'); return; }
+    let lid = sh.querySelector('#imList').value;
+    if (lid === '__new') {
+      const nm = r.name || 'Lista importada';
+      const ex = S.lists.find(l => norm(l.name) === norm(nm));
+      if (ex) lid = ex.id; else { const nl = { id: uid(), name: cap(nm), icon: 'list' }; S.lists.push(nl); lid = nl.id; }
+    }
+    r.items.forEach(p => addItem(p, lid));
+    ui.tab = 'listas'; ui.listId = lid; ui.filter = 'pending';
+    closeSheet(); commit(); toast(`${r.items.length} mandado(s) importados`);
+  };
+}
+
+/* ------------------------------------------------- voz */
+let recog = null;
+function startVoice(cb) {
+  ui.voiceCb = cb;
+  if (NATIVE && NATIVE.voice) { try { NATIVE.voice(); } catch (e) { toast('El dictado no está disponible'); } return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Tu navegador no permite dictado. Prueba con Chrome.'); return; }
+  try {
+    recog = new SR(); recog.lang = 'es-CL'; recog.interimResults = false; recog.maxAlternatives = 1;
+    const sh = openSheet(`${sheetHead('Te escucho…')}<div class="listening"><div class="dot">${icon('mic')}</div><div class="sub">Ej. “dos kilos de tomates, pan y paracetamol en la farmacia”</div></div>`);
+    recog.onresult = ev => { const t = ev.results[0][0].transcript; closeSheetIf(sh); onVoiceText(t); };
+    recog.onerror = ev => { closeSheetIf(sh); toast(ev.error === 'not-allowed' ? 'Permite el micrófono para dictar' : 'No te escuché, intenta de nuevo'); };
+    recog.onend = () => closeSheetIf(sh);
+    recog.start();
+  } catch (e) { toast('No se pudo iniciar el dictado'); }
+}
+function closeSheetIf(sh) { const ov = sh && sh.parentElement; const i = ui.sheets.indexOf(ov); if (i >= 0) { ui.sheets.splice(i, 1); ov.remove(); } }
+function onVoiceText(t) {
+  if (!t) return;
+  const cb = ui.voiceCb; ui.voiceCb = null;
+  if (cb) cb(t);
+}
+function voiceQuickAdd(listId) {
+  startVoice(t => {
+    const ps = parseMany(t);
+    if (!ps.length) { toast('No entendí, intenta de nuevo'); return; }
+    ps.forEach(p => addItem(p, listId || (ui.tab === 'listas' && ui.listId) || S.lists[0].id));
+    commit(); haptic();
+    toast(ps.length > 1 ? `${ps.length} agregados: ${ps.map(itemLabel).join(', ')}` : 'Agregado: ' + itemLabel(ps[0]));
+  });
+}
+
+/* ------------------------------------------------- fotos (IndexedDB) */
+const Photos = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      if (this.db) return res(this.db);
+      const r = indexedDB.open('mandaditos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('fotos');
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('fotos', mode); const q = fn(t.objectStore('fotos')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); },
+  put(k, v) { return this.tx('readwrite', s => s.put(v, k)); },
+  get(k) { return this.tx('readonly', s => s.get(k)); },
+  del(k) { return this.tx('readwrite', s => s.delete(k)); },
+  clear() { return this.tx('readwrite', s => s.clear()); }
+};
+function resizeImage(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const m = 1280, k = Math.min(1, m / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+
+/* ------------------------------------------------- archivos */
+function saveBinary(name, u8, mime) {
+  if (NATIVE && NATIVE.saveFile) {
+    const r = NATIVE.saveFile(name, toB64(u8), mime);
+    if (r && r.startsWith('ok')) {
+      const sh = openSheet(`${sheetHead('Archivo guardado')}<p class="sub">Quedó en <b>${esc(r.slice(3) || 'Descargas/Mandaditos')}</b>.</p><div class="btnrow"><button class="secondary" data-act="closeSheet">Listo</button><button class="primary" id="shBtn">${icon('share')} Compartir</button></div>`);
+      sh.querySelector('#shBtn').onclick = () => { NATIVE.shareFile(name, toB64(u8), mime); closeSheet(); };
+    } else NATIVE.shareFile(name, toB64(u8), mime);
+    return;
+  }
+  const blob = new Blob([u8], { type: mime });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast('Descargado: ' + name);
+}
+function stamp() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+
+/* ------------------------------------------------- acciones */
+const ACT = {
+  noop() { },
+  tab(d) { ui.tab = d.tab; ui.viewSalida = null; if (d.tab !== 'listas') ui.listId = null; closeAll(); render(); window.scrollTo(0, 0); },
+  settings() { ui.tab = 'ajustes'; render(); window.scrollTo(0, 0); },
+  closeSheet() { closeSheet(); },
+  openList(d) { ui.tab = 'listas'; ui.listId = d.id; ui.filter = 'pending'; render(); window.scrollTo(0, 0); },
+  backLists() { ui.listId = null; render(); },
+  newList() { listSheet(null); },
+  editList(d) { listSheet(list(d.id)); },
+  filter(d) { ui.filter = d.f; render(); },
+  toggle(d) {
+    const it = S.items.find(i => i.id === d.id); if (!it) return;
+    it.done = !it.done; it.doneAt = it.done ? Date.now() : null; it.hidden = false;
+    haptic(); commit();
+  },
+  editItem(d) { const it = S.items.find(i => i.id === d.id); if (it) itemSheet(it); },
+  deleteItem(d) { S.items = S.items.filter(i => i.id !== d.id); closeSheet(); commit(); toast('Mandado eliminado'); },
+  price(d) { const it = S.items.find(i => i.id === d.id); if (it) priceSheet(it); },
+  voice(d) { voiceQuickAdd(d.list); },
+  voiceInto(d, el) {
+    const inp = el.closest('form').querySelector('#iName');
+    startVoice(t => { inp.value = inp.value ? inp.value + ', ' + t : t; inp.dispatchEvent(new Event('input')); });
+  },
+  shareList(d) {
+    const l = list(d.id), txt = shareText(l);
+    if (!S.items.some(i => i.listId === l.id && !i.done)) { toast('La lista no tiene pendientes para compartir'); return; }
+    if (NATIVE && NATIVE.shareText) NATIVE.shareText(txt);
+    else if (navigator.share) navigator.share({ text: txt }).catch(() => { });
+    else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  },
+  clearDone(d) { S.items.filter(i => i.listId === d.id && i.done).forEach(i => { i.hidden = true; }); commit(); toast('Completados quitados (siguen en tu historial)'); },
+  importList() { importSheet(''); },
+  prepSalida() { const a = activeSalida(); if (a) { ui.tab = 'salidas'; render(); return; } prepSheet(); },
+  addToSalida(d) { prepSheet(d.id); },
+  editBudget(d) {
+    const s = salida(d.id);
+    const sh = openSheet(`<form>${sheetHead('Presupuesto')}<label class="f" for="bIn">Monto (CLP)</label><input class="in" id="bIn" inputmode="numeric" value="${s.budget ? clp(s.budget) : ''}" autofocus><button class="primary wide" type="submit" style="margin-top:16px">Guardar</button></form>`);
+    const bi = sh.querySelector('#bIn'); bi.oninput = () => { const v = digits(bi.value); bi.value = v ? clp(v) : ''; };
+    sh.querySelector('form').onsubmit = e => { e.preventDefault(); s.budget = digits(bi.value); closeSheet(); commit(); };
+  },
+  travel(d) { S.settings.travel = d.m; commit(); },
+  maps(d) {
+    const u = mapsUrl(salida(d.id), S.settings.travel);
+    if (!u) { toast('La salida no tiene paradas'); return; }
+    if (NATIVE && NATIVE.openUrl) NATIVE.openUrl(u); else window.open(u, '_blank', 'noopener');
+  },
+  mvStop(d) {
+    const s = salida(d.id), i = +d.i, j = i + (+d.d);
+    if (j < 0 || j >= s.stops.length) return;
+    [s.stops[i], s.stops[j]] = [s.stops[j], s.stops[i]]; commit();
+  },
+  addExp(d) { expSheet(salida(d.sid), +d.i, null); },
+  editExp(d) { const s = salida(d.sid); const e = s.stops[+d.i].exp.find(x => x.id === d.id); if (e) expSheet(s, +d.i, e); },
+  async viewPhoto(d) {
+    try {
+      const url = await Photos.get(d.id);
+      if (!url) { toast('La foto no está en este dispositivo'); return; }
+      openSheet(`${sheetHead('Boleta')}<img class="photo" src="${url}" alt="Foto de la boleta">`);
+    } catch (e) { toast('No se pudo abrir la foto'); }
+  },
+  finishSalida(d) {
+    const s = salida(d.id), its = salidaItems(s), pend = its.filter(i => !i.done).length;
+    confirmSheet('Terminar salida', `${its.length - pend} de ${its.length} mandados comprados · gastado ${clp(spentOf(s))}.${pend ? `<br>Los ${pend} pendiente(s) volverán a sus listas.` : ''}`, 'Terminar', () => {
+      finishSalida(s); ui.viewSalida = null; commit(); toast('¡Salida terminada! Quedó en tu historial.');
+    });
+  },
+  cancelSalida(d) {
+    const s = salida(d.id);
+    confirmSheet('Cancelar salida', 'Los mandados no comprados volverán a sus listas. Si registraste gastos, la salida se guardará en el historial.', 'Cancelar salida', () => {
+      const r = cancelSalida(s); ui.viewSalida = null; commit(); toast(r === 'hecha' ? 'Salida cerrada con sus gastos' : 'Salida cancelada');
+    }, true);
+  },
+  deleteSalida(d) {
+    const s = salida(d.id);
+    confirmSheet('Eliminar salida', 'Se borrará del historial junto con sus gastos. Los mandados comprados se mantienen.', 'Eliminar', () => {
+      for (const st of s.stops) for (const e of st.exp) if (e.photo) Photos.del(e.id).catch(() => { });
+      S.salidas = S.salidas.filter(x => x !== s); ui.viewSalida = null; commit();
+    }, true);
+  },
+  viewSalida(d) { ui.viewSalida = d.id; ui.tab = 'salidas'; render(); window.scrollTo(0, 0); },
+  closeSalidaView() { ui.viewSalida = null; render(); },
+  month(d) { const mk = ui.month ?? monthKey(Date.now()); let y = Math.floor(mk / 100), m = mk % 100 + (+d.d); if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } ui.month = y * 100 + m; render(); },
+  export(d) {
+    const mk = d.scope === 'month' ? (ui.month ?? monthKey(Date.now())) : null;
+    try {
+      const u8 = buildWorkbook(mk);
+      const name = mk != null ? `Mandaditos_${Math.floor(mk / 100)}-${pad(mk % 100 + 1)}.xlsx` : `Mandaditos_historial_${stamp()}.xlsx`;
+      saveBinary(name, u8, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    } catch (e) { toast('No se pudo generar el Excel'); }
+  },
+  theme(d) { S.settings.theme = d.v; commit(); },
+  editStore(d) { storeSheet(d.id ? store(d.id) : null); },
+  backup() { saveBinary(`Mandaditos_respaldo_${stamp()}.json`, new TextEncoder().encode(JSON.stringify(S, null, 1)), 'application/json'); },
+  wipe() {
+    confirmSheet('Borrar todos mis datos', 'Se eliminarán listas, mandados, salidas, precios y fotos de este dispositivo. No se puede deshacer.', 'Borrar todo', () => {
+      S = defaults(); Photos.clear().catch(() => { }); ui.tab = 'hoy'; ui.listId = null; commit(); toast('Datos borrados');
+    }, true);
+  },
+  async install() { if (!ui.installEvt) return; ui.installEvt.prompt(); try { await ui.installEvt.userChoice; } catch (e) { } ui.installEvt = null; render(); },
+  hideInstall() { S.settings.installHint = false; commit(); }
+};
+const CHANGE = {
+  setName(el) { S.settings.name = el.value.trim(); save(); },
+  setBudget(el) { S.settings.budget = digits(el.value); el.value = clp(S.settings.budget); save(); },
+  restore(el) {
+    const f = el.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const data = JSON.parse(r.result);
+        if (!data || !Array.isArray(data.items) || !Array.isArray(data.lists)) throw new Error('formato');
+        confirmSheet('Restaurar respaldo', `Se reemplazarán tus datos por ${data.items.length} mandado(s), ${data.lists.length} lista(s) y ${(data.salidas || []).length} salida(s).`, 'Restaurar', () => { S = migrate(data); commit(); toast('Respaldo restaurado'); });
+      } catch (e) { toast('El archivo no es un respaldo de Mandaditos'); }
+    };
+    r.readAsText(f); el.value = '';
+  }
+};
+
+/* ------------------------------------------------- puente nativo (Android) */
+window.mand = {
+  back() {
+    if (ui.sheets.length) { closeSheet(); return true; }
+    if (ui.viewSalida) { ui.viewSalida = null; render(); return true; }
+    if (ui.tab === 'listas' && ui.listId) { ui.listId = null; render(); return true; }
+    if (ui.tab !== 'hoy') { ui.tab = 'hoy'; render(); return true; }
+    return false;
+  },
+  onVoice(t) { if (t) onVoiceText(t); else ui.voiceCb = null; },
+  onVoiceError(m) { ui.voiceCb = null; toast(m || 'El dictado no está disponible'); },
+  onPhoto(url) { const cb = ui.photoCb; ui.photoCb = null; if (url && cb) cb(url); else if (!url && cb) toast('No se tomó la foto'); },
+  onShared(t) { if (t) { closeAll(); importSheet(t); } },
+  onNight() { applyTheme(); },
+  onToast(m) { toast(m); },
+  onResume() { if (S.settings.theme === 'auto' || S.settings.theme === 'schedule') applyTheme(); }
+};
+
+/* ------------------------------------------------- arranque */
+function boot() {
+  S = loadState(localStorage);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]');
+    if (!a || a.disabled) return;
+    const fn = ACT[a.dataset.act];
+    if (fn) { e.preventDefault(); fn(a.dataset, a, e); }
+  });
+  document.addEventListener('change', e => { const a = e.target.closest('[data-change]'); if (a && CHANGE[a.dataset.change]) CHANGE[a.dataset.change](a); });
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (f.dataset.form === 'quick') {
+      e.preventDefault();
+      const inp = f.querySelector('input'), t = inp.value.trim();
+      if (!t) { itemSheet(null, { listId: f.dataset.list || ui.listId || S.lists[0].id }); return; }
+      const ps = parseMany(t);
+      ps.forEach(p => addItem(p, f.dataset.list || S.lists[0].id));
+      commit(); haptic();
+      toast(ps.length > 1 ? `${ps.length} mandados agregados` : 'Agregado: ' + itemLabel(ps[0]));
+      const ni = $(`form[data-form=quick] input`); if (ni) ni.focus();
+    }
+  });
+  $('#fab').onclick = () => itemSheet(null, { listId: (ui.tab === 'listas' && ui.listId) || S.lists[0].id });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.sheets.length) closeSheet(); });
+  if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyTheme); }
+  setInterval(() => { if (S.settings.theme === 'schedule') applyTheme(); }, 60000);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ui.installEvt = e; if (ui.tab === 'hoy' || ui.tab === 'ajustes') render(); });
+  if (!NATIVE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  render();
+  if (NATIVE && NATIVE.takeShared) { const t = NATIVE.takeShared(); if (t) importSheet(t); }
+}
+if (typeof document !== 'undefined' && document.readyState !== 'loading') boot(); else if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
